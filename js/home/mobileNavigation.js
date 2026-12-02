@@ -174,7 +174,7 @@ window.matchMedia("(min-width: 769px)").addEventListener(
         });
 
         window.addEventListener('resize', () => {
-            if (window.innerWidth >= 769 && pageContent.classList.contains('menu-open')) {
+            if (window.innerWidth >= 1025 && pageContent.classList.contains('menu-open')) {
                 cerrarMenu();
             }
         });
