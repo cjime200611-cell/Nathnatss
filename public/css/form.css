@@ -481,10 +481,21 @@
 @media (max-width: 1044px) {
   .contact-modal {
     width: min(680px, 100vw - 32px);
+    max-width: 100%;
     max-height: calc(100dvh - 32px);
+    overflow: hidden;
   }
   .contact-modal .contact-content {
     grid-template-columns: 1fr;
+    width: 100%;
+    max-width: 100%;
+  }
+  .contact-modal .contact-info,
+  .contact-modal .contact-form-container {
+    width: 100%;
+    max-width: 100%;
+    min-height: 0;
+    box-sizing: border-box;
   }
   .contact-modal .contact-info {
     min-height: auto;
@@ -497,6 +508,17 @@
   .contact-modal .social-links {
     flex-wrap: wrap;
   }
+  .contact-modal .mensaje-exito {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 28px 20px;
+    box-sizing: border-box;
+  }
+  .contact-modal .mensaje-exito p {
+    max-width: 100%;
+    word-wrap: break-word;
+  }
 }
 @media (max-width: 449px) {
   .contact-modal {
@@ -504,10 +526,14 @@
     max-height: calc(100dvh - 20px);
   }
   .contact-modal .contact-info {
-    padding: 48px 22px 26px;
+    padding: 44px 20px 24px;
+  }
+  .contact-modal #titulo-contacto {
+    font-size: clamp(26px, 7.5vw, 34px);
+    line-height: 1.1;
   }
   .contact-modal .contact-form-container {
-    padding: 26px 22px;
+    padding: 24px 18px;
   }
   .contact-modal #formulario {
     grid-template-columns: 1fr;
@@ -516,6 +542,15 @@
   .contact-modal .grupo-servicio,
   .contact-modal .grupo-mensaje {
     grid-column: auto;
+  }
+  .contact-modal .mensaje-exito {
+    padding: 24px 16px;
+  }
+  .contact-modal .mensaje-exito h2 {
+    font-size: 20px;
+  }
+  .contact-modal .mensaje-exito p {
+    font-size: 13px;
   }
 }
 
