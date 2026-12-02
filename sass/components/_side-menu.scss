@@ -322,7 +322,7 @@
 }
 
 /* Desktop */
-@media (min-width: 769px) {
+@media (min-width: 1025px) {
     .side-menu {
         display: none;
     }
@@ -332,4 +332,6 @@
         border-radius: 0;
         box-shadow: none;
     }
+
+
 }
