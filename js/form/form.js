@@ -1,3 +1,5 @@
+const FORMSPREE_URL = "https://formspree.io/f/xnpvayln";
+
 export function resetContactForm(dialog) {
     const form = dialog.querySelector("#formulario");
     const confirmation = dialog.querySelector("#mensaje-exito");
@@ -19,8 +21,10 @@ export function resetContactForm(dialog) {
 export function initializeContactForm(dialog) {
     const form = dialog.querySelector("#formulario");
     const confirmation = dialog.querySelector("#mensaje-exito");
+    // Los inputs se buscan en el HTML por su id; cada error apunta al mensaje asociado.
     const fields = [
         {
+            // Campo de nombre: <input id="nombre">.
             input: dialog.querySelector("#nombre"),
             error: dialog.querySelector("#error-nombre"),
             message: "Please enter your name",
@@ -29,6 +33,7 @@ export function initializeContactForm(dialog) {
             }
         },
         {
+            // Campo de correo electrónico: <input id="email">.
             input: dialog.querySelector("#email"),
             error: dialog.querySelector("#error-email"),
             message: "Please enter a valid email",
@@ -37,6 +42,7 @@ export function initializeContactForm(dialog) {
             }
         },
         {
+            // Campo de teléfono: <input id="telefono">.
             input: dialog.querySelector("#telefono"),
             error: dialog.querySelector("#error-telefono"),
             message: "Please enter a valid phone number",
@@ -45,6 +51,7 @@ export function initializeContactForm(dialog) {
             }
         },
         {
+            // Selector de servicio: <select id="servicio">.
             input: dialog.querySelector("#servicio"),
             error: dialog.querySelector("#error-servicio"),
             message: "Please select a service",
@@ -53,6 +60,7 @@ export function initializeContactForm(dialog) {
             }
         },
         {
+            // Campo de mensaje: <textarea id="mensaje">.
             input: dialog.querySelector("#mensaje"),
             error: dialog.querySelector("#error-mensaje"),
             message: "Please describe your project",
@@ -84,8 +92,35 @@ export function initializeContactForm(dialog) {
             return;
         }
 
-        form.classList.add("is-leaving");
+        sendForm();
     });
+
+    async function sendForm() {
+        const button = form.querySelector(".boton");
+        const originalText = button.textContent;
+        button.disabled = true;
+        button.textContent = "Sending...";
+
+        try {
+            const response = await fetch(FORMSPREE_URL, {
+                method: "POST",
+                body: new FormData(form),
+                headers: { Accept: "application/json" }
+            });
+
+            if (!response.ok) {
+                throw new Error("Formspree responded with " + response.status);
+            }
+
+            form.classList.add("is-leaving");
+        } catch (error) {
+            console.error(error);
+            alert("There was a problem sending your message. Please try again later.");
+        } finally {
+            button.disabled = false;
+            button.textContent = originalText;
+        }
+    }
 
     form.addEventListener("animationend", function (event) {
         if (event.target !== form || event.animationName !== "contact-form-exit" || !form.classList.contains("is-leaving") || !dialog.open) {
