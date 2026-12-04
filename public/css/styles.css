@@ -965,9 +965,13 @@ a {
   left: 0;
   display: block;
   max-width: none;
-  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.2));
   pointer-events: none;
   will-change: transform;
+  transition: opacity 220ms ease;
+}
+
+.logo-cursor.is-idle .logo-cursor__mark:not(.logo-cursor__mark--main) {
+  opacity: 0 !important;
 }
 
 .logo-cursor__mark--main {
@@ -977,7 +981,7 @@ a {
 
 .flower-burst {
   position: fixed;
-  z-index: 2;
+  z-index: 1001;
   width: 0;
   height: 0;
   pointer-events: none;
