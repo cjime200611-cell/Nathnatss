@@ -16,8 +16,7 @@
 }
 
 .contact-modal::backdrop {
-    background: rgba(tokens.$color-negro, 0.6);
-    backdrop-filter: blur(8px);
+    background: rgba(tokens.$color-negro, 0.72);
 }
 
 .contact-modal[open] {

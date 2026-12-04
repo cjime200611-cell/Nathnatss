@@ -1,96 +1,70 @@
-// Para qué sirve: carga los proyectos desde projects.json y comprueba que sus
-// datos, categorías, enlaces e imágenes sean válidos antes de mostrarlos.
-const portfolioCategories = [
-    "3D ILLUSTRATION",
-    "COMMERCIAL VISUALIZATION"
-];
+const cmsOrigin = "https://nathnatss.com";
+const projectsUrl = new URL("../../proyectos.php", import.meta.url);
 
-// Campos que cada proyecto necesita para mostrarse correctamente.
-const requiredProjectFields = [
-    "id",
-    "name",
-    "description",
-    "image",
-    "portfolioCategory",
-    "year",
-    "client"
-];
-
-const projectsUrl = new URL("../../projects.json", import.meta.url);
-
-function validateProject(project, index, projectIds) {
-    if (typeof project !== "object" || project === null || Array.isArray(project)) {
-        throw new Error(`Project ${index + 1} must be an object.`);
+function textValue(field) {
+    if (typeof field === "string" || typeof field === "number") {
+        return String(field).trim();
     }
 
-    requiredProjectFields.forEach(function (field) {
-        if (typeof project[field] !== "string" || project[field].trim() === "") {
-            throw new Error(`Project ${index + 1} is missing a valid "${field}" value.`);
-        }
-    });
+    if (!field || typeof field !== "object") return "";
 
-    if (projectIds.has(project.id)) {
-        throw new Error(`Project id "${project.id}" must be unique.`);
-    }
-    projectIds.add(project.id);
-
-    // Las imágenes aceptan rutas relativas; los enlaces externos deben ser HTTP(S).
-    validateUrl(project.image, `Project "${project.id}" image`, true);
-    if (project.link !== undefined && typeof project.link !== "string") {
-        throw new Error(`Project "${project.id}" has an invalid link.`);
-    }
-    if (project.link && project.link.trim() !== "") {
-        validateUrl(project.link, `Project "${project.id}" link`, false);
-    }
+    return new DOMParser()
+        .parseFromString(field.processed || field.value || "", "text/html")
+        .body.textContent.trim();
 }
 
-function validateUrl(value, label, allowRelative) {
-    let url;
+function findResource(included, reference) {
+    return included.find(item =>
+        item.id === reference?.id && item.type === reference?.type
+    );
+}
 
-    try {
-        url = new URL(value, projectsUrl);
-    } catch {
-        throw new Error(`${label} has an invalid URL.`);
-    }
+function mapProject(project, included) {
+    const attributes = project.attributes || {};
+    const categoryReference = project.relationships?.field_categoria?.data;
+    const categoryReferences = Array.isArray(categoryReference)
+        ? categoryReference
+        : categoryReference ? [categoryReference] : [];
+    const categories = categoryReferences
+        .map(reference => findResource(included, reference)?.attributes?.name)
+        .filter(Boolean);
+    const coverReference = project.relationships?.field_portada_principal?.data;
+    const cover = findResource(included, coverReference)?.attributes?.uri?.url;
 
-    const isRelative = !/^[a-zA-Z][a-zA-Z\d+.-]*:/.test(value) && !value.startsWith("//");
-    if (url.protocol !== "http:" && url.protocol !== "https:" && !(allowRelative && isRelative)) {
-        throw new Error(`${label} has an unsupported URL.`);
-    }
+    return {
+        id: project.id,
+        name: textValue(attributes.title),
+        description: textValue(attributes.field_descripcion_breve),
+        image: resolveImageUrl(cover || ""),
+        portfolioCategory: categories.join(", "),
+        year: textValue(attributes.field_anio),
+        client: textValue(attributes.field_cliente),
+        featured: attributes.field_destacado === true,
+        link: `detalleProyecto.html?id=${encodeURIComponent(project.id)}`
+    };
 }
 
 export async function loadProjects() {
-    // La URL se calcula desde este módulo para que no dependa de la página actual
-    // y se le añade un parámetro de versión para evitar respuestas cacheadas.
-    const cacheBustedUrl = new URL(projectsUrl.href);
-    cacheBustedUrl.searchParams.set("v", Date.now().toString());
-
-    const response = await fetch(cacheBustedUrl, { cache: "no-store" });
+    const response = await fetch(projectsUrl, { cache: "no-store" });
     if (!response.ok) {
-        throw new Error(`Could not load projects.json: ${response.status} ${response.statusText}`);
+        throw new Error(`Could not load projects from Drupal: ${response.status} ${response.statusText}`);
     }
 
-    const projects = await response.json();
-    if (!Array.isArray(projects) || projects.length === 0) {
-        throw new Error("Project data must be a non-empty array in projects.json.");
+    const payload = await response.json();
+    const included = payload.included || [];
+    const projects = (payload.data || [])
+        .map(project => mapProject(project, included))
+        .filter(project => project.id && project.name && project.image);
+    const featuredProjects = projects.filter(project => project.featured);
+    const visibleProjects = featuredProjects.length > 0 ? featuredProjects : projects;
+
+    if (visibleProjects.length === 0) {
+        throw new Error("Drupal did not return displayable featured projects.");
     }
 
-    const homeProjects = projects.filter(function (project) {
-        return project && portfolioCategories.includes(project.portfolioCategory);
-    });
-    if (homeProjects.length === 0) {
-        throw new Error("projects.json does not contain projects for the home categories.");
-    }
-
-    const projectIds = new Set();
-    homeProjects.forEach(function (project, index) {
-        validateProject(project, index, projectIds);
-    });
-
-    return homeProjects;
+    return visibleProjects;
 }
 
 export function resolveImageUrl(image) {
-    // Resuelve imágenes relativas desde la ubicación de projects.json.
-    return new URL(image, projectsUrl).href;
+    return image ? new URL(image, cmsOrigin).href : "";
 }
