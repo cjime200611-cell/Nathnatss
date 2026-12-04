@@ -2,3 +2,742 @@
 @use "../mixins" as r;
 
 /* La página de detalle aún no tiene reglas responsive específicas. */
+@include r.small-mobile {
+    .detalle-proyecto {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    // Hero section
+    .back-to-grid {
+        width: 30px;
+        height: 30px;
+
+        .arrow-icon {
+            width: 15px;
+            height: 15px;
+        }
+    }
+
+    .introduction-section-hero img {
+        height: auto;
+    }
+
+    .introduction-section-category {
+        width: auto;
+        height: 30px;
+        top: 5px;
+
+        h3 {
+            font-size: 0.75rem;
+        }
+    }
+
+    // Principal information
+    .principal-info {
+        padding: 20px 15px;
+        flex-direction: column;
+        gap: 20px;
+
+        .principal-info-description {
+            width: 100%;
+            gap: 20px;
+
+            .principal-info-description-text {
+                h1 {
+                    font-size: 2.75rem;
+                }
+
+                p {
+                    font-size: 1rem;
+                }
+            }
+        }
+
+        .principal-info-description-title {
+            h4 {
+                font-size: 1.25rem;
+            }
+
+            .icon-form {
+                width: 35px;
+                height: 35px;
+
+                img {
+                    width: 20px;
+                    height: 20px;
+                }
+            }
+        }
+
+        .principal-info-description-programs {
+            display: flex;
+            gap: 20px;
+
+            img {
+                width: 50px;
+                height: auto;
+            }
+        }
+
+        .principal-info-card {
+            width: 100%;
+        }
+    }
+
+    // Project Process
+    .project-process {
+        width: 100%;
+        padding: 0 20px;
+
+        .project-process-reference {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .project-process-sketches {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .project-process-processes {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .project-process-result {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .project-process-title {
+            h2 {
+                font-size: 35px;
+            }
+
+            .icon-design {
+                width: 45px;
+                height: 45px;
+
+                img {
+                    width: 30px;
+                    height: 30px;
+                }
+            }
+        }
+
+        .project-process-description {
+            padding: 0px 10px;
+            font-size: 1.125rem;
+        }
+
+        .project-process-reference-img {
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+
+            img {
+                width: 180px;
+                height: 270px;
+            }
+        }
+
+        .project-process-img {
+            gap: 16px;
+
+            img {
+                width: 100%;
+                height: auto;
+                gap: 16px;
+            }
+        }
+
+
+
+        .project-back-to-top {
+            width: 35px;
+            height: 35px;
+
+            img {
+                width: 20px;
+                height: 20px;
+            }
+        }
+    }
+
+    .project-process-result {
+        display: flex;
+        gap: 10px;
+    }
+
+    .footer-section-CTA {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+
+        .footer-section-CTA-text h6 {
+            font-size: 1.125rem;
+            text-align: center;
+        }
+
+        .footer-section-CTA-button {
+            width: 150px;
+            height: 40px;
+            padding: 10px 20px;
+
+            a {
+                font-size: 0.938rem;
+            }
+        }
+    }
+}
+
+@include r.narrow-mobile {
+    .back-to-grid {
+        width: 30px;
+        height: 30px;
+
+        .arrow-icon {
+            width: 15px;
+            height: 15px;
+        }
+    }
+
+    .project-process-description {
+        padding: 0 5px;
+        font-size: 0.313rem;
+    }
+}
+
+@include r.tablet-and-below {
+    .introduction-section-category {
+        width: auto;
+        height: 40px;
+
+        h3 {
+            font-size: 0.938rem;
+        }
+    }
+
+    .principal-info {
+        .principal-info-card {
+            width: 30%;
+        }
+    }
+
+    .project-process {
+        .project-process-reference-img {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+
+            img {
+                width: 220px;
+                height: 300px;
+            }
+        }
+
+        .project-process-description {
+            padding: 0 75px;
+        }
+    }
+
+    .footer-section-CTA {
+        h6 {
+            font-size: 2rem;
+        }
+    }
+}
+
+@include r.from-hd {
+    .back-to-grid {
+        width: 80px;
+        height: 80px;
+
+        .arrow-icon {
+            width: 50px;
+            height: 50px;
+        }
+    }
+
+    .introduction-section-hero img {
+        height: auto;
+    }
+
+    .introduction-section-category {
+        width: auto;
+        height: 55px;
+
+        h3 {
+            font-size: 1.25rem;
+        }
+    }
+
+    .principal-info {
+        padding: 40px 55px;
+        justify-content: center;
+
+
+        .principal-info-description {
+            gap: 30px;
+
+            h1 {
+                font-size: 5.625rem;
+            }
+
+            h4 {
+                font-size: 2.5rem;
+            }
+
+            p {
+                font-size: 1.75rem;
+            }
+
+            .icon-form {
+                width: 60px;
+                height: 60px;
+
+                img {
+                    width: 35px;
+                    height: 35px;
+                }
+            }
+
+            .principal-info-description-programs {
+                padding-left: 45px;
+                gap: 30px;
+            }
+        }
+
+        .principal-info-card {
+            width: 400px;
+            height: 300px;
+
+            h5 {
+                font-size: 1.875rem;
+            }
+
+            p {
+                font-size: 1.438rem;
+            }
+
+            .icon-info {
+                width: 45px;
+                height: 45px;
+
+                img {
+                    width: 27px;
+                    height: 27px;
+                }
+            }
+        }
+    }
+
+    .project-process {
+        padding: 0 50px;
+
+        .project-process-reference {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .project-process-sketches {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .project-process-processes {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .project-process-result {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .project-process-title {
+            gap: 20px;
+
+            h2 {
+                font-size: 3.75rem;
+            }
+
+            .icon-design {
+                width: 65px;
+                height: 65px;
+
+                img {
+                    width: 40px;
+                    height: 40px;
+                }
+            }
+        }
+
+        .project-process-description {
+            padding: 0 110px;
+
+            p {
+                font-size: 1.875rem;
+            }
+        }
+
+        .project-process-reference-img {
+            gap: 80px;
+
+            img {
+                width: 320px;
+                height: 413px;
+            }
+        }
+
+
+    }
+
+    .project-back-to-top {
+        width: 75px;
+        height: 75px;
+
+        .arrow-icon {
+            width: 40px;
+            height: 40px;
+        }
+    }
+
+    .footer-section-CTA {
+        height: 230px;
+        align-items: center;
+        gap: 50px;
+
+        h6 {
+            font-size: 2.813rem;
+        }
+
+        .footer-section-CTA-button {
+            width: 290px;
+            height: 85px;
+
+            a {
+                font-size: 1.875rem;
+            }
+        }
+    }
+}
+
+@include r.from-desktop {
+    .back-to-grid {
+        width: 60px;
+        height: 60px;
+
+        .arrow-icon {
+            width: 40px;
+            height: 40px;
+        }
+    }
+
+    .introduction-section-hero img {
+        height: auto;
+    }
+
+    .introduction-section-category {
+        width: auto;
+        height: 50px;
+
+        h3 {
+            font-size: 1.063rem;
+        }
+    }
+
+    .principal-info {
+        .principal-info-description {
+            gap: 30px;
+
+            h4 {
+                font-size: 2.188rem;
+            }
+
+            p {
+                font-size: 1.438rem;
+            }
+
+            .icon-form {
+                width: 50px;
+                height: 50px;
+
+                img {
+                    width: 30px;
+                    height: 30px;
+                }
+            }
+
+            .principal-info-description-programs {
+                padding-left: 45px;
+                gap: 30px;
+            }
+        }
+
+        .principal-info-card {
+
+            h5 {
+                font-size: 1.375rem;
+            }
+
+            p {
+                font-size: 1.063rem;
+            }
+
+            .icon-info {
+                width: 35px;
+                height: 35px;
+
+                img {
+                    width: 19px;
+                    height: 19px;
+                }
+            }
+        }
+    }
+
+    .project-process {
+        padding: 0 50px;
+
+        .project-process-reference {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .project-process-sketches {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .project-process-processes {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .project-process-result {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .project-process-description {
+            p {
+                font-size: 1.563rem;
+            }
+        }
+
+        .project-process-reference-img {
+            gap: 50px;
+
+            img {
+                width: 290px;
+                height: 410px;
+            }
+        }
+    }
+
+    .project-back-to-top {
+        width: 55px;
+        height: 55px;
+
+        .arrow-icon {
+            width: 30px;
+            height: 30px;
+        }
+    }
+}
+
+@include r.from-2k {
+        .back-to-grid {
+        width: 80px;
+        height: 80px;
+
+        .arrow-icon {
+            width: 50px;
+            height: 50px;
+        }
+    }
+
+    .introduction-section-hero img {
+        height: 1000px;
+    }
+
+    .introduction-section-category {
+        width: auto;
+        height: 55px;
+
+        h3 {
+            font-size: 1.25rem;
+        }
+    }
+
+    .principal-info {
+        padding: 40px 55px;
+        justify-content: center;
+
+        .principal-info-description {
+            gap: 30px;
+
+            h1 {
+                font-size: 5.625rem;
+            }
+
+            h4 {
+                font-size: 2.5rem;
+            }
+
+            p {
+                font-size: 1.75rem;
+            }
+
+            .icon-form {
+                width: 60px;
+                height: 60px;
+
+                img {
+                    width: 35px;
+                    height: 35px;
+                }
+            }
+
+            .principal-info-description-programs {
+                padding-left: 45px;
+                gap: 30px;
+            }
+        }
+
+        .principal-info-card {
+            width: 450px;
+            height: 350px;
+
+            h5 {
+                font-size: 1.875rem;
+            }
+
+            p {
+                font-size: 1.438rem;
+            }
+
+            .icon-info {
+                width: 45px;
+                height: 45px;
+
+                img {
+                    width: 27px;
+                    height: 27px;
+                }
+            }
+        }
+    }
+
+    .project-process {
+        padding: 0 90px;
+
+        .project-process-reference {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .project-process-sketches {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .project-process-processes {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .project-process-result {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .project-process-title {
+            gap: 20px;
+
+            h2 {
+                font-size: 3.75rem;
+            }
+
+            .icon-design {
+                width: 65px;
+                height: 65px;
+
+                img {
+                    width: 40px;
+                    height: 40px;
+                }
+            }
+        }
+
+        .project-process-description {
+            padding: 0 140px;
+
+            p {
+                font-size: 1.875rem;
+            }
+        }
+
+        .project-process-img img {
+            width: 1644px;
+        }
+
+        .project-process-reference-img {
+            gap: 80px;
+
+            img {
+                width: 320px;
+                height: 413px;
+            }
+        }
+    }
+
+    .project-back-to-top {
+        width: 75px;
+        height: 75px;
+
+        .arrow-icon {
+            width: 40px;
+            height: 40px;
+        }
+    }
+
+    .footer-section-CTA {
+        height: 230px;
+        align-items: center;
+        gap: 80px;
+
+        h6 {
+            font-size: 2.813rem;
+        }
+
+        .footer-section-CTA-button {
+            width: 290px;
+            height: 85px;
+
+            a {
+                font-size: 1.875rem;
+            }
+        }
+    }
+}
