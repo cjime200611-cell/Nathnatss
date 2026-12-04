@@ -80,10 +80,6 @@
                 height: auto;
             }
         }
-
-        .principal-info-card {
-            width: 100%;
-        }
     }
 
     // Project Process
@@ -226,8 +222,14 @@
     }
 
     .principal-info {
+        flex-direction: column;
+
+        .principal-info-description {
+            width: 100%;
+        }
+
         .principal-info-card {
-            width: 30%;
+            width: 100%;
         }
     }
 
@@ -317,7 +319,6 @@
 
         .principal-info-card {
             width: 400px;
-            height: 300px;
 
             h5 {
                 font-size: 1.875rem;
@@ -623,7 +624,6 @@
 
         .principal-info-card {
             width: 450px;
-            height: 350px;
 
             h5 {
                 font-size: 1.875rem;

@@ -3118,8 +3118,8 @@ a {
 .principal-info-card {
   display: flex;
   width: 22%;
-  height: 245px;
   flex-direction: column;
+  align-self: flex-start;
   justify-content: center;
   gap: 16px;
   margin: 0;
@@ -3134,17 +3134,24 @@ a {
   font-family: "Inter", sans-serif;
   font-size: 1rem;
   line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
 .icon-title {
   display: flex;
   justify-content: space-between;
+  gap: 16px;
+}
+
+.principal-info-card-client {
+  min-width: 0;
 }
 
 .icon-info {
   display: inline-flex;
   width: 32px;
   height: 32px;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   border: 2px solid #000000;
@@ -4293,9 +4300,6 @@ a {
     width: 50px;
     height: auto;
   }
-  .principal-info .principal-info-card {
-    width: 100%;
-  }
   .project-process {
     width: 100%;
     padding: 0 20px;
@@ -4405,8 +4409,14 @@ a {
   .introduction-section-category h3 {
     font-size: 0.938rem;
   }
+  .principal-info {
+    flex-direction: column;
+  }
+  .principal-info .principal-info-description {
+    width: 100%;
+  }
   .principal-info .principal-info-card {
-    width: 30%;
+    width: 100%;
   }
   .project-process .project-process-reference-img {
     display: flex;
@@ -4473,7 +4483,6 @@ a {
   }
   .principal-info .principal-info-card {
     width: 400px;
-    height: 300px;
   }
   .principal-info .principal-info-card h5 {
     font-size: 1.875rem;
@@ -4708,7 +4717,6 @@ a {
   }
   .principal-info .principal-info-card {
     width: 450px;
-    height: 350px;
   }
   .principal-info .principal-info-card h5 {
     font-size: 1.875rem;

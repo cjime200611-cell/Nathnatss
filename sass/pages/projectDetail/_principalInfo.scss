@@ -70,8 +70,8 @@
 .principal-info-card {
     display: flex;
     width: 22%;
-    height: 245px;
     flex-direction: column;
+    align-self: flex-start;
     justify-content: center;
     gap: tokens.$space-16;
     margin: 0;
@@ -86,18 +86,25 @@
         font-family: tokens.$font-body;
         font-size: 1rem;
         line-height: 1.25;
+        overflow-wrap: anywhere;
     }
 }
 
 .icon-title {
     display: flex;
     justify-content: space-between;
+    gap: tokens.$space-16;
+}
+
+.principal-info-card-client {
+    min-width: 0;
 }
 
 .icon-info {
     display: inline-flex;
     width: 32px;
     height: 32px;
+    flex-shrink: 0;
     align-items: center;
     justify-content: center;
     border: 2px solid tokens.$color-negro;
