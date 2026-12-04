@@ -4,8 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "sass": "sass --watch sass/styles.scss:public/css/styles.css sass/form.scss:public/css/form.css",
-    "sass-build": "sass sass/styles.scss:public/css/styles.css sass/form.scss:public/css/form.css --style expanded"
+    "sass": "node scripts/sass-watch.mjs",
+    "sass-build": "sass sass/styles.scss:public/css/styles.css sass/form.scss:public/css/form.css --style expanded && node scripts/cache-bust-css.mjs",
+    "cache-bust-css": "node scripts/cache-bust-css.mjs"
   },
   "author": "",
   "license": "ISC",

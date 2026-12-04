@@ -16,9 +16,13 @@ npm i
 npm run sass
 ```
 
+The watch process compiles Sass and automatically updates the CSS cache version in every HTML page.
+
 ```
 npm run sass-build
 ```
+
+The build command compiles Sass and updates every `styles.css?v=...` and `form.css?v=...` reference using content hashes.
 
 ## Contributing
 
