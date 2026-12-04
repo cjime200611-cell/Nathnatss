@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Elements
     const portfolio = document.querySelector(".portfolio");
-    const projects = Array.from(document.querySelectorAll(".project-card"));
+    let projects = Array.from(document.querySelectorAll(".project-card"));
     const filterButtons = document.querySelectorAll(".filter-group .filter-btn");
     const moreButton = document.querySelector(".btn-more");
     const portfolioTitle = document.querySelector(".portfolio-title");
@@ -241,19 +241,27 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    projects.forEach(function (project) {
-        project.addEventListener("click", function () {
+    portfolio?.addEventListener("click", function (event) {
+        if (event.target.closest(".project-card")) {
             sessionStorage.setItem("portfolio-scroll-y", String(window.scrollY));
             sessionStorage.setItem("portfolio-category", currentFilter);
-            window.location.href = "detalleProyecto.html";
-        });
+        }
     });
+
+    function refreshProjects() {
+        projects = Array.from(portfolio.querySelectorAll(".project-card"));
+        sortProjects();
+        displayProjects();
+    }
+
+    document.addEventListener("portfolio:loaded", refreshProjects);
 
     // Initialize
     updateCategory(initialCategory);
     dropdownItems[0]?.classList.add("selected");
     sortProjects();
     displayProjects();
+    if (portfolio?.dataset.loaded === "true") refreshProjects();
 
     const restoredScroll = Number(sessionStorage.getItem("portfolio-scroll-y"));
     if (Number.isFinite(restoredScroll) && restoredScroll > 0) {

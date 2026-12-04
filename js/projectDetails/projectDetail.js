@@ -12,3 +12,177 @@ const savedCategory = sessionStorage.getItem("portfolio-category");
 if (backToGrid && savedCategory) {
     backToGrid.href = `portfolio.html?category=${encodeURIComponent(savedCategory)}`;
 }
+
+const projectRoot = document.getElementById("detalle-proyecto");
+const status = document.getElementById("project-status");
+const cmsOrigin = "https://nathnatss.com";
+
+function relationItems(project, field, included) {
+    const data = project.relationships?.[field]?.data;
+    const references = Array.isArray(data) ? data : data ? [data] : [];
+
+    return references.map(reference => {
+        const resource = included.find(item =>
+            item.id === reference.id && item.type === reference.type
+        );
+
+        return resource ? { resource, meta: reference.meta || {} } : null;
+    }).filter(Boolean);
+}
+
+function imageItems(project, field, included) {
+    return relationItems(project, field, included).map(({ resource, meta }) => {
+        const path = resource.attributes?.uri?.url;
+        if (!path) return null;
+
+        try {
+            const url = new URL(path, cmsOrigin);
+            return url.origin === cmsOrigin && url.protocol === "https:"
+                ? { src: url.href, alt: meta.alt || "" }
+                : null;
+        } catch {
+            return null;
+        }
+    }).filter(Boolean);
+}
+
+function textValue(field) {
+    if (typeof field === "string" || typeof field === "number") {
+        return String(field).trim();
+    }
+
+    if (!field || typeof field !== "object") return "";
+
+    const html = field.processed || field.value || "";
+    return new DOMParser().parseFromString(html, "text/html").body.textContent.trim();
+}
+
+function setText(id, value) {
+    const element = document.getElementById(id);
+    const text = textValue(value);
+
+    element.textContent = text;
+    return Boolean(text);
+}
+
+function setImages(id, images) {
+    const container = document.getElementById(id);
+
+    container.replaceChildren(...images.map(image => {
+        const element = document.createElement("img");
+        element.src = image.src;
+        element.alt = image.alt;
+        element.loading = "lazy";
+        return element;
+    }));
+    container.hidden = images.length === 0;
+
+    return images.length > 0;
+}
+
+function renderProcess(project, included, sectionClass, descriptionField, descriptionId, imageField, imageId) {
+    const hasDescription = setText(descriptionId, project.attributes?.[descriptionField]);
+    const hasImages = setImages(imageId, imageItems(project, imageField, included));
+
+    document.querySelector(sectionClass).hidden = !hasDescription && !hasImages;
+}
+
+function renderPrograms(project, included) {
+    const names = relationItems(project, "field_programas_usados", included)
+        .map(({ resource }) => resource.attributes?.name)
+        .filter(Boolean);
+    const container = document.getElementById("proyecto-programas");
+    const logos = {
+        blender: "blenderLogo.png",
+        photoshop: "photoshopLogo.png",
+        maya: "mayaLogo.png"
+    };
+
+    container.replaceChildren(...names.map(name => {
+        const file = logos[name.toLowerCase()];
+
+        if (file) {
+            const image = document.createElement("img");
+            image.src = `public/assets/projectDetail/${file}`;
+            image.alt = name;
+            return image;
+        }
+
+        const label = document.createElement("span");
+        label.className = "program-name";
+        label.textContent = name;
+        return label;
+    }));
+    container.hidden = names.length === 0;
+    document.querySelector(".principal-info-description-title").hidden = names.length === 0;
+}
+
+function renderProject(project, included) {
+    const attributes = project.attributes || {};
+    projectRoot.dataset.nid = attributes.drupal_internal__nid || "";
+
+    const title = textValue(attributes.title) || "Untitled project";
+    setText("proyecto-titulo", title);
+    document.title = `${title} — Nathnatss`;
+    setText("proyecto-descripcion-extensa", attributes.field_descripcion_extensa);
+    setText("proyecto-cliente", attributes.field_cliente);
+    setText("proyecto-anio", attributes.field_anio);
+
+    const category = relationItems(project, "field_categoria", included)
+        .map(({ resource }) => resource.attributes?.name)
+        .filter(Boolean)
+        .join(", ");
+    setText("proyecto-categoria", category);
+
+    const cover = imageItems(project, "field_portada_principal", included)[0] ||
+        imageItems(project, "field_img_resultado_final", included)[0];
+    const hero = document.getElementById("proyecto-portada");
+
+    if (cover) {
+        hero.src = cover.src;
+        hero.alt = cover.alt || title;
+    } else {
+        hero.hidden = true;
+    }
+
+    renderPrograms(project, included);
+    document.querySelector(".principal-info-card-service").hidden =
+        !setText("proyecto-servicios", attributes.field_servicios_dados);
+
+    renderProcess(project, included, ".project-process-reference", "field_desc_referencia", "proyecto-descripcion-referencia", "field_img_referencia", "proyecto-imagenes-referencia");
+    renderProcess(project, included, ".project-process-sketches", "field_desc_bocetos", "proyecto-descripcion-bocetos", "field_img_bocetos", "proyecto-imagenes-bocetos");
+    renderProcess(project, included, ".project-process-processes", "field_desc_procesos", "proyecto-descripcion-procesos", "field_img_procesos", "proyecto-imagenes-procesos");
+    renderProcess(project, included, ".project-process-result", "field_desc_resultado_final", "proyecto-descripcion-resultado", "field_img_resultado_final", "proyecto-imagen-resultado");
+
+    status.hidden = true;
+    projectRoot.hidden = false;
+}
+
+async function loadProject() {
+    const id = new URLSearchParams(location.search).get("id");
+
+    if (!id || !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id)) {
+        status.textContent = "Select a project from the portfolio to view its details.";
+        return;
+    }
+
+    try {
+        const response = await fetch(`proyectos.php?id=${encodeURIComponent(id)}`);
+        const payload = await response.json();
+
+        if (!response.ok) {
+            throw new Error(payload.error || `HTTP ${response.status}`);
+        }
+        if (payload.data?.id !== id) {
+            throw new Error("Project not found.");
+        }
+
+        renderProject(payload.data, payload.included || []);
+    } catch (error) {
+        console.error("Could not load project:", error);
+        status.textContent = "This project could not be loaded. Please return to the portfolio and try again.";
+        status.setAttribute("role", "alert");
+    }
+}
+
+loadProject();
