@@ -8,14 +8,18 @@
 
 .project-process-reference-img {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-start;
     justify-content: center;
     gap: 108px;
 
     img {
         display: block;
-        width: 20%;
-        height: auto;
+        width: auto;
+        max-width: 100%;
+        height: clamp(220px, 32vw, 400px);
+        max-height: 75dvh;
+        object-fit: contain;
         border: 2px solid tokens.$color-negro;
         border-radius: 13px;
         box-shadow: 2px 2px tokens.$color-negro;

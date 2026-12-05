@@ -65,16 +65,24 @@
     flex-direction: column;
     align-items: center;
     gap: tokens.$space-48;
+}
 
-    img {
-        display: block;
-        width: 100%;
-        max-width: 100%;
-        height: auto;
-        border: 2px solid tokens.$color-negro;
-        border-radius: 13px;
-        box-shadow: 2px 2px tokens.$color-negro;
-    }
+.project-image-frame {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    max-width: min(100%, max(40dvh, 100dvh - 142px) * 16 / 9);
+}
+
+.project-process .project-image-frame > .project-image-frame__image {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 75dvh;
+    border: 2px solid tokens.$color-negro;
+    border-radius: 13px;
+    box-shadow: 2px 2px tokens.$color-negro;
 }
 
 .project-back-to-top {

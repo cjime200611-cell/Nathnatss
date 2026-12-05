@@ -89,13 +89,22 @@ function setImages(id, images) {
     const projectTitle =
         document.getElementById("proyecto-titulo")?.textContent.trim() ||
         "Project";
+    const useFrame = container.classList.contains("project-process-img") ||
+        (container.classList.contains("project-process-reference-img") && images.length === 1);
 
     container.replaceChildren(...images.map(image => {
         const element = document.createElement("img");
         element.src = image.src;
         element.alt = image.alt || `${sectionTitle} image for ${projectTitle}`;
         element.loading = "lazy";
-        return element;
+
+        if (!useFrame) return element;
+
+        const frame = document.createElement("div");
+        frame.className = "project-image-frame";
+        element.className = "project-image-frame__image";
+        frame.append(element);
+        return frame;
     }));
     container.hidden = images.length === 0;
 

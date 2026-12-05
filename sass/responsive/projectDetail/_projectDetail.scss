@@ -20,10 +20,6 @@
         }
     }
 
-    .introduction-section-hero img {
-        height: auto;
-    }
-
     .introduction-section-category {
         width: auto;
         height: 30px;
@@ -136,18 +132,12 @@
             flex-direction: column;
             align-items: center;
             gap: 20px;
-
-            img {
-                width: 180px;
-                height: auto;
-            }
         }
 
         .project-process-img {
             gap: 16px;
 
             img {
-                width: 100%;
                 height: auto;
                 gap: 16px;
             }
@@ -240,11 +230,6 @@
             display: flex;
             align-items: center;
             gap: 50px;
-
-            img {
-                width: 220px;
-                height: auto;
-            }
         }
 
         .project-process-description {
@@ -268,10 +253,6 @@
             width: 50px;
             height: 50px;
         }
-    }
-
-    .introduction-section-hero img {
-        height: auto;
     }
 
     .introduction-section-category {
@@ -397,11 +378,6 @@
 
         .project-process-reference-img {
             gap: 80px;
-
-            img {
-                width: 320px;
-                height: auto;
-            }
         }
 
 
@@ -447,15 +423,6 @@
             width: 40px;
             height: 40px;
         }
-    }
-
-    .introduction-section-hero img {
-        width: auto;
-        max-width: 100%;
-        height: auto;
-        max-height: calc(100dvh - 142px);
-        margin-inline: auto;
-        object-fit: contain;
     }
 
     .introduction-section-category {
@@ -552,19 +519,8 @@
 
         .project-process-reference-img {
             gap: 50px;
-
-            img {
-                width: 290px;
-                height: auto;
-            }
         }
 
-        .project-process-img img {
-            width: auto;
-            max-width: 100%;
-            max-height: calc(100dvh - 142px);
-            object-fit: contain;
-        }
     }
 
     .project-back-to-top {
@@ -587,10 +543,6 @@
             width: 50px;
             height: 50px;
         }
-    }
-
-    .introduction-section-hero img {
-        height: auto;
     }
 
     .introduction-section-category {
@@ -715,11 +667,6 @@
 
         .project-process-reference-img {
             gap: 80px;
-
-            img {
-                width: 320px;
-                height: auto;
-            }
         }
     }
 
