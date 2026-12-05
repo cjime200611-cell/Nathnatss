@@ -130,7 +130,7 @@
 
 @include r.tablet-and-below {
     .portfolio-section {
-        padding-bottom: 56px;
+        padding-bottom: 48px;
     }
 
     .category-section {
@@ -149,6 +149,7 @@
             width: fit-content;
             max-width: 100%;
             margin-inline: auto;
+            gap: 0.1em;
         }
 
         .portfolio-title-text {
@@ -242,7 +243,6 @@
     }
 
     .category-section .portfolio-title {
-        gap: 0.1em;
         font-size: 1.75rem;
     }
 

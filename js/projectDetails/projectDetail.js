@@ -173,8 +173,10 @@ function renderProject(project, included) {
 
     const projectUrl =
         `https://nathnatss.com/detalleProyecto.html?id=${encodeURIComponent(project.id)}`;
-    const imageUrl =
+    const projectImageUrl =
         cover?.src || "https://nathnatss.com/public/assets/home/homeHero.webp";
+    const imageUrl =
+        "https://nathnatss.com/public/assets/shared/logo.png";
     const pageTitle = `${title} — Nathnatss`;
 
     document.getElementById("canonical-url")?.setAttribute("href", projectUrl);
@@ -194,7 +196,7 @@ function renderProject(project, included) {
         "@type": "CreativeWork",
         name: title,
         description,
-        image: imageUrl,
+        image: projectImageUrl,
         url: projectUrl,
         inLanguage: "en",
         creator: {

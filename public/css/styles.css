@@ -4319,7 +4319,7 @@ a {
 }
 @media (max-width: 1044px) {
   .portfolio-section {
-    padding-bottom: 56px;
+    padding-bottom: 48px;
   }
   .category-section {
     height: auto;
@@ -4336,6 +4336,7 @@ a {
     width: fit-content;
     max-width: 100%;
     margin-inline: auto;
+    gap: 0.1em;
   }
   .category-section .portfolio-title-text {
     display: block;
@@ -4413,7 +4414,6 @@ a {
     text-align: center;
   }
   .category-section .portfolio-title {
-    gap: 0.1em;
     font-size: 1.75rem;
   }
   .category-section p {
