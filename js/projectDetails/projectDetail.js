@@ -1,4 +1,4 @@
-import { initializeMobileNavigation } from "../home/mobileNavigation.js";
+import { initializeMobileNavigation } from "../home/mobileNavigation.js?v=2";
 import { initializeFlowerBurst } from "../components/flowerBurst.js";
 import { initializeLogoCursor } from "../home/logoCursor.js";
 
@@ -65,13 +65,35 @@ function setText(id, value) {
     return Boolean(text);
 }
 
+function setMetadata(id, value) {
+    const element = document.getElementById(id);
+
+    if (element) {
+        element.setAttribute("content", value);
+    }
+}
+
+function metadataDescription(value) {
+    const compact = value.replace(/\s+/g, " ").trim();
+    return compact.length > 160
+        ? `${compact.slice(0, 157).trimEnd()}...`
+        : compact;
+}
+
 function setImages(id, images) {
     const container = document.getElementById(id);
+    const sectionTitle =
+        container.closest(".project-process > div")
+            ?.querySelector(".project-process-title h2")
+            ?.textContent.trim() || "Project process";
+    const projectTitle =
+        document.getElementById("proyecto-titulo")?.textContent.trim() ||
+        "Project";
 
     container.replaceChildren(...images.map(image => {
         const element = document.createElement("img");
         element.src = image.src;
-        element.alt = image.alt;
+        element.alt = image.alt || `${sectionTitle} image for ${projectTitle}`;
         element.loading = "lazy";
         return element;
     }));
@@ -122,6 +144,10 @@ function renderProject(project, included) {
     projectRoot.dataset.nid = attributes.drupal_internal__nid || "";
 
     const title = textValue(attributes.title) || "Untitled project";
+    const description = (
+        textValue(attributes.field_descripcion_extensa) ||
+        "A selected creative project by Nathnatss."
+    ).replace(/\s+/g, " ").trim();
     setText("proyecto-titulo", title);
     document.title = `${title} — Nathnatss`;
     setText("proyecto-descripcion-extensa", attributes.field_descripcion_extensa);
@@ -144,6 +170,50 @@ function renderProject(project, included) {
     } else {
         hero.hidden = true;
     }
+
+    const projectUrl =
+        `https://nathnatss.com/detalleProyecto.html?id=${encodeURIComponent(project.id)}`;
+    const imageUrl =
+        cover?.src || "https://nathnatss.com/public/assets/home/homeHero.webp";
+    const pageTitle = `${title} — Nathnatss`;
+
+    document.getElementById("canonical-url")?.setAttribute("href", projectUrl);
+    const summary = metadataDescription(description);
+    setMetadata("meta-description", summary);
+    setMetadata("og-title", pageTitle);
+    setMetadata("og-description", summary);
+    setMetadata("og-url", projectUrl);
+    setMetadata("og-image", imageUrl);
+    setMetadata("twitter-title", pageTitle);
+    setMetadata("twitter-description", summary);
+    setMetadata("twitter-image", imageUrl);
+
+    const year = textValue(attributes.field_anio);
+    const structuredData = {
+        "@context": "https://schema.org",
+        "@type": "CreativeWork",
+        name: title,
+        description,
+        image: imageUrl,
+        url: projectUrl,
+        inLanguage: "en",
+        creator: {
+            "@type": "Person",
+            "@id": "https://nathnatss.com/#artist",
+            name: "Nathnatss",
+            url: "https://nathnatss.com/"
+        }
+    };
+
+    if (/^\d{4}$/.test(year)) {
+        structuredData.dateCreated = `${year}-01-01`;
+    }
+    if (category) {
+        structuredData.about = category;
+    }
+
+    document.getElementById("project-structured-data").textContent =
+        JSON.stringify(structuredData);
 
     renderPrograms(project, included);
     document.querySelector(".principal-info-card-service").hidden =

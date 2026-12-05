@@ -4,23 +4,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta id="meta-description" name="description" content="Explore a selected creative project by Nathnatss, including the concept, process, tools, and final result.">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#FFF9EE">
+    <link id="canonical-url" rel="canonical" href="https://nathnatss.com/detalleProyecto.html">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Nathnatss">
+    <meta id="og-title" property="og:title" content="Project — Nathnatss">
+    <meta id="og-description" property="og:description" content="A selected creative project by Nathnatss.">
+    <meta id="og-url" property="og:url" content="https://nathnatss.com/detalleProyecto.html">
+    <meta id="og-image" property="og:image" content="https://nathnatss.com/public/assets/home/homeHero.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta id="twitter-title" name="twitter:title" content="Project — Nathnatss">
+    <meta id="twitter-description" name="twitter:description" content="A selected creative project by Nathnatss.">
+    <meta id="twitter-image" name="twitter:image" content="https://nathnatss.com/public/assets/home/homeHero.webp">
     <title>Project — Nathnatss</title>
     <link rel="icon" type="image/png" href="public/assets/shared/logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Paytone+One&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="./public/css/styles.css?v=02eee03012c9">
-    <link rel="stylesheet" href="./public/css/form.css?v=9af8252a669b">
+    <link rel="stylesheet" href="./public/css/styles.css?v=1ece70e3d213">
+    <link rel="stylesheet" href="./public/css/form.css?v=d553c0351eec">
+    <script id="project-structured-data" type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "CreativeWork",
+            "name": "Nathnatss Project",
+            "url": "https://nathnatss.com/detalleProyecto.html",
+            "creator": { "@id": "https://nathnatss.com/#artist" }
+        }
+    </script>
 </head>
 
 <body>
+    <a class="skip-link" href="#detalle-proyecto">Skip to main content</a>
 
         <!-- MENU  HAMBURGUESA | Sass: sass/components/_side-menu.scss -->
     <nav class="side-menu" id="side-menu" aria-label="Main navigation" aria-hidden="true">
         <div class="side-menu-content">
             <div class="side-menu-header">
-                <h2>EXPLORE</h2>
+                <p class="side-menu-title">EXPLORE</p>
 
                 <button class="close-menu" id="close-menu" type="button" aria-label="Close navegation">
                     &times;
@@ -56,7 +81,7 @@
             <img class="brand-mark" src="public/assets/shared/logo.png" alt="">
             <span>NATHNATSS</span>
         </a>
-        <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false">
+        <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="side-menu" aria-expanded="false">
             <span></span>
             <span></span>
             <span></span>
@@ -75,7 +100,7 @@
                 <a class="back-to-grid" href="portfolio.html" aria-label="Back to portfolio grid"><img class="arrow-icon" src="public/assets/shared/Arrow_page_back.svg" alt="" aria-hidden="true"></a>
                 <img id="proyecto-portada" data-drupal-field="field_portada_principal" alt="">
                 <div class="introduction-section-category">
-                    <h3 id="proyecto-categoria" data-drupal-field="field_categoria"></h3>
+                    <p id="proyecto-categoria" data-drupal-field="field_categoria"></p>
                 </div>
             </div>
 
@@ -89,9 +114,9 @@
 
                     <div class="principal-info-description-title">
                         <div class="icon-form">
-                            <img src="public/assets/projectDetail/toolsIcon.png" alt="Tools icon">
+                            <img src="public/assets/projectDetail/toolsIcon.png" alt="">
                         </div>
-                        <h4>Programs used in this project</h4>
+                        <h2>Programs used in this project</h2>
                     </div>
 
                     <div class="principal-info-description-programs" id="proyecto-programas" data-drupal-field="field_programas_usados"></div>
@@ -100,21 +125,21 @@
                 <div class="principal-info-card">
                     <div class="icon-title">
                         <div class="principal-info-card-client">
-                            <h5>Client</h5>
+                            <p class="info-label">Client</p>
                             <p id="proyecto-cliente" data-drupal-field="field_cliente"></p>
                         </div>
                         <div class="icon-info">
-                            <img src="public/assets/projectDetail/infoIcon.png" alt="">
+                            <img src="public/assets/projectDetail/infoIcon.png" alt="" aria-hidden="true">
                         </div>
                     </div>
 
                     <div class="principal-info-card-service">
-                        <h5>Provided Service</h5>
+                        <p class="info-label">Provided Service</p>
                         <p id="proyecto-servicios" data-drupal-field="field_servicios_dados"></p>
                     </div>
 
                     <div class="principal-info-card-year">
-                        <h5>Year</h5>
+                        <p class="info-label">Year</p>
                         <p id="proyecto-anio" data-drupal-field="field_anio"></p>
                     </div>
                 </div>
@@ -126,7 +151,7 @@
             <div class="project-process-reference">
                 <div class="project-process-title">
                     <div class="icon-design">
-                        <img src="public/assets/projectDetail/referenceIcon.png" alt="Reference icon">
+                        <img src="public/assets/projectDetail/referenceIcon.png" alt="" aria-hidden="true">
                     </div>
                     <h2>References</h2>
                 </div>
@@ -142,7 +167,7 @@
             <div class="project-process-sketches">
                 <div class="project-process-title">
                     <div class="icon-design">
-                        <img src="public/assets/projectDetail/sketchesIcon.png" alt="Sketches icon">
+                        <img src="public/assets/projectDetail/sketchesIcon.png" alt="" aria-hidden="true">
                     </div>
                     <h2>Sketches</h2>
                 </div>
@@ -158,7 +183,7 @@
             <div class="project-process-processes">
                 <div class="project-process-title">
                     <div class="icon-design">
-                        <img src="public/assets/projectDetail/processesIcon.png" alt="Sketches icon">
+                        <img src="public/assets/projectDetail/processesIcon.png" alt="" aria-hidden="true">
                     </div>
                     <h2>Processes</h2>
                 </div>
@@ -174,7 +199,7 @@
             <div class="project-process-result">
                 <div class="project-process-title">
                     <div class="icon-design">
-                        <img src="public/assets/projectDetail/resultIcon.png" alt="Result icon">
+                        <img src="public/assets/projectDetail/resultIcon.png" alt="" aria-hidden="true">
                     </div>
                     <h2>Final Result</h2>
                 </div>
@@ -193,7 +218,7 @@
         <div class="footer-section">
             <div class="footer-section-CTA">
                 <div class="footer-section-CTA-text">
-                    <h6>All projects have their own <span>story</span>, <br> let's start with <span>yours today</span></h6>
+                    <h2 class="footer-section-CTA-heading">All projects have their own <span>story</span>, <br> let's start with <span>yours today</span></h2>
                 </div>
                 <div class="footer-section-CTA-button">
                     <a href="#contact" data-contact-modal-open>Get in touch</a>
@@ -208,7 +233,7 @@
             <a class="social-name" href="https://www.linkedin.com/in/nathaliedelg/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
         </div>
     </footer>
-    <script type="module" src="js/projectDetails/projectDetail.js?v=2"></script>
-    <script type="module" src="js/form/modal.js?v=2"></script>
+    <script type="module" src="js/projectDetails/projectDetail.js?v=6"></script>
+    <script type="module" src="js/form/modal.js?v=4"></script>
 </body>
 </html>

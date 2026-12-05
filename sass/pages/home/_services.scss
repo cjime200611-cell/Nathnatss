@@ -176,7 +176,6 @@
 /* Altura, opacidad y márgenes avanzan juntos para abrir y cerrar con suavidad. */
 .service-media {
     display: grid;
-    --media-open-height: 360px;
     max-height: 0;
     margin-bottom: 0;
     overflow: hidden;
@@ -191,7 +190,7 @@
 }
 
 .service-card.is-expanded .service-media {
-    max-height: var(--media-open-height);
+    max-height: 100vw;
     margin-bottom: tokens.$space-24;
     opacity: 1;
     transform: translateY(0);
@@ -202,12 +201,10 @@
 .service-media img {
     display: block;
     width: 100%;
-    aspect-ratio: 1.75;
+    height: auto;
     border: 1.5px solid tokens.$color-negro;
     border-radius: 16px;
     background-color: tokens.$color-crema;
-    object-fit: cover;
-    object-position: center;
 }
 
 .service-action {

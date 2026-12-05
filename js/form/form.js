@@ -1,8 +1,38 @@
 const FORMSPREE_URL = "https://formspree.io/f/xnpvayln";
+// Solo la clave de sitio (pública); la clave secreta vive en el panel de Formspree.
+const RECAPTCHA_SITE_KEY = "6LfIkz8uAAAAAPBNlfLgGorV9FY4-1GorzG6GQYM";
+
+let recaptchaPromise;
+
+// form.html se inyecta en un <dialog>, así que el script de reCAPTCHA se carga bajo demanda.
+function loadRecaptcha() {
+    if (!recaptchaPromise) {
+        recaptchaPromise = new Promise(function (resolve, reject) {
+            const script = document.createElement("script");
+            script.src = "https://www.google.com/recaptcha/api.js?render=" + RECAPTCHA_SITE_KEY;
+            script.onload = resolve;
+            script.onerror = function () {
+                recaptchaPromise = undefined;
+                reject(new Error("reCAPTCHA failed to load"));
+            };
+            document.head.appendChild(script);
+        });
+    }
+    return recaptchaPromise;
+}
+
+async function getRecaptchaToken() {
+    await loadRecaptcha();
+    await new Promise(function (resolve) {
+        grecaptcha.ready(resolve);
+    });
+    return grecaptcha.execute(RECAPTCHA_SITE_KEY, { action: "submit" });
+}
 
 export function resetContactForm(dialog) {
     const form = dialog.querySelector("#formulario");
     const confirmation = dialog.querySelector("#mensaje-exito");
+    const status = dialog.querySelector("#form-status");
 
     form.reset();
     form.hidden = false;
@@ -16,11 +46,14 @@ export function resetContactForm(dialog) {
     dialog.querySelectorAll("[aria-invalid]").forEach(function (field) {
         field.removeAttribute("aria-invalid");
     });
+    status.hidden = true;
+    status.textContent = "";
 }
 
 export function initializeContactForm(dialog) {
     const form = dialog.querySelector("#formulario");
     const confirmation = dialog.querySelector("#mensaje-exito");
+    const status = dialog.querySelector("#form-status");
     // Los inputs se buscan en el HTML por su id; cada error apunta al mensaje asociado.
     const fields = [
         {
@@ -100,11 +133,16 @@ export function initializeContactForm(dialog) {
         const originalText = button.textContent;
         button.disabled = true;
         button.textContent = "Sending...";
+        status.hidden = true;
+        status.textContent = "";
 
         try {
+            const data = new FormData(form);
+            data.append("g-recaptcha-response", await getRecaptchaToken());
+
             const response = await fetch(FORMSPREE_URL, {
                 method: "POST",
-                body: new FormData(form),
+                body: data,
                 headers: { Accept: "application/json" }
             });
 
@@ -115,7 +153,10 @@ export function initializeContactForm(dialog) {
             form.classList.add("is-leaving");
         } catch (error) {
             console.error(error);
-            alert("There was a problem sending your message. Please try again later.");
+            status.textContent =
+                "There was a problem sending your message. Please try again later.";
+            status.hidden = false;
+            status.focus();
         } finally {
             button.disabled = false;
             button.textContent = originalText;

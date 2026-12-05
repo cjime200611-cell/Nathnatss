@@ -50,13 +50,12 @@
     color: tokens.$color-negro;
     font-family: tokens.$font-body;
     font-size: 0.875rem;
-    outline: none;
 }
 
 // PLACEHOLDER
 .contact-modal #formulario input::placeholder,
 .contact-modal #formulario select::placeholder{
-    color: #777777;
+    color: tokens.$color-disabled-text;
     font-family: tokens.$font-body;
 }
 
@@ -83,10 +82,18 @@
 .contact-modal .error{
     display: block;
     margin-top: 6px;
-    color: tokens.$color-pink-40-base;
+    color: tokens.$color-pink-20;
     font-family: tokens.$font-body;
     font-size: 0.75rem;
     font-weight: 600;
+}
+
+.contact-modal .form-status {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: tokens.$color-pink-20;
+    font-size: 0.875rem;
+    font-weight: 700;
 }
 
 .contact-modal .select-container{

@@ -4,24 +4,57 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Nathnatss — selected 2D, 3D, and commercial illustration projects.">
+    <meta id="meta-description" name="description" content="Explore Nathnatss 3D illustration and commercial visualization projects, including character design, product renders, campaigns, and visual storytelling.">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#FFF9EE">
+    <link id="canonical-url" rel="canonical" href="https://nathnatss.com/portfolio.html?category=all">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Nathnatss">
+    <meta id="og-title" property="og:title" content="Portfolio — Nathnatss">
+    <meta id="og-description" property="og:description" content="Selected 3D illustration and commercial visualization projects by Nathnatss.">
+    <meta id="og-url" property="og:url" content="https://nathnatss.com/portfolio.html?category=all">
+    <meta property="og:image" content="https://nathnatss.com/public/assets/home/homeHero.webp">
+    <meta property="og:image:alt" content="Selected Nathnatss visual projects">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta id="twitter-title" name="twitter:title" content="Portfolio — Nathnatss">
+    <meta id="twitter-description" name="twitter:description" content="Selected 3D illustration and commercial visualization projects by Nathnatss.">
+    <meta name="twitter:image" content="https://nathnatss.com/public/assets/home/homeHero.webp">
     <title>Portfolio — Nathnatss</title>
     <link rel="icon" type="image/png" href="public/assets/shared/logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Paytone+One&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="./public/css/styles.css?v=21ed91836d02">
-    <link rel="stylesheet" href="./public/css/form.css?v=9af8252a669b">
+    <link rel="stylesheet" href="./public/css/styles.css?v=1ece70e3d213">
+    <link rel="stylesheet" href="./public/css/form.css?v=d553c0351eec">
+    <script id="portfolio-structured-data" type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "name": "Nathnatss Portfolio",
+            "description": "A curated collection of 3D illustration and commercial visualization projects.",
+            "url": "https://nathnatss.com/portfolio.html?category=all",
+            "inLanguage": "en",
+            "isPartOf": { "@id": "https://nathnatss.com/#website" },
+            "about": [
+                "3D illustration",
+                "commercial visualization",
+                "character design",
+                "visual storytelling"
+            ]
+        }
+    </script>
 </head>
 
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <!-- MENU  HAMBURGUESA | Sass: sass/components/_side-menu.scss -->
     <nav class="side-menu" id="side-menu" aria-label="Main navigation" aria-hidden="true">
         <div class="side-menu-content">
             <div class="side-menu-header">
-                <h2>EXPLORE</h2>
+                <p class="side-menu-title">EXPLORE</p>
 
                 <button class="close-menu" id="close-menu" type="button" aria-label="Close navegation">
                     &times;
@@ -57,7 +90,7 @@
             <img class="brand-mark" src="public/assets/shared/logo.png" alt="">
             <span>NATHNATSS</span>
         </a>
-        <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false">
+        <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="side-menu" aria-expanded="false">
             <span></span>
             <span></span>
             <span></span>
@@ -68,11 +101,11 @@
             <a href="#contact" data-contact-modal-open>Contact</a>
         </nav>
     </header>
-    <main class="portfolio-section">
+    <main class="portfolio-section" id="main-content">
         <div class="introduction-info">
             <!-- Header / Introduction -->
             <div class="intro">
-                <img src="public/assets/portfolio/logoPortfolio.png" class="logo" alt="Logo">
+                <img src="public/assets/portfolio/logoPortfolio.png" class="logo" alt="Nathnatss logo">
 
                 <div class="separator"></div>
 
@@ -80,31 +113,29 @@
                     <p>
                         Welcome to my creative space. Here, I showcase
                         a curated selection of my 2D and 3D work,
-                        specializing in 3D illustrations, personalized
-                        artwork, and commercial visualizations that
-                        bring ideas to life.
+                        specializing in 3D illustrations and commercial
+                        visualizations that bring ideas to life.
                     </p>
                 </div>
             </div>
 
             <!-- Filter buttons -->
             <div class="button-group" id="filter-header">
-                <div class="filter-group">
-                    <a class="filter-label">Filter</a>
-                    <button class="filter-btn active" data-category="3d" data-icon="cube">3D Illustration</button>
-                    <button class="filter-btn" data-category="personalized" data-icon="pen-nib">Personalized Illustrations</button>
-                    <button class="filter-btn" data-category="commercial" data-icon="storefront">Commercial Visualization</button>
-                    <button class="filter-btn" data-category="all" data-icon="squares">All</button>
+                <div class="filter-group" role="group" aria-label="Filter projects">
+                    <span class="filter-label">Filter</span>
+                    <button class="filter-btn" type="button" data-category="3d" data-icon="cube" aria-pressed="false">3D Illustration</button>
+                    <button class="filter-btn" type="button" data-category="commercial" data-icon="storefront" aria-pressed="false">Commercial Visualization</button>
+                    <button class="filter-btn" type="button" data-category="all" data-icon="squares" aria-pressed="true">All</button>
                 </div>
                 <div class="order-group">
                     <span class="order-label">Order by</span>
                     <div class="dropdown-wrapper">
-                        <button class="filter-btn dropdown-toggle" id="order-btn">Most Recent</button>
-                        <div class="dropdown-menu" id="order-menu">
-                            <button class="dropdown-item" data-sort="recent">Most Recent</button>
-                            <button class="dropdown-item" data-sort="oldest">Oldest First</button>
-                            <button class="dropdown-item" data-sort="a-z">A - Z</button>
-                            <button class="dropdown-item" data-sort="z-a">Z - A</button>
+                        <button class="filter-btn dropdown-toggle" id="order-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="order-menu">Most Recent</button>
+                        <div class="dropdown-menu" id="order-menu" role="menu" aria-label="Project sort order">
+                            <button class="dropdown-item" type="button" role="menuitemradio" aria-checked="true" data-sort="recent">Most Recent</button>
+                            <button class="dropdown-item" type="button" role="menuitemradio" aria-checked="false" data-sort="oldest">Oldest First</button>
+                            <button class="dropdown-item" type="button" role="menuitemradio" aria-checked="false" data-sort="a-z">A - Z</button>
+                            <button class="dropdown-item" type="button" role="menuitemradio" aria-checked="false" data-sort="z-a">Z - A</button>
                         </div>
                     </div>
                 </div>
@@ -112,7 +143,7 @@
 
             <!-- Category heading and description -->
             <section class="category-section">
-                <h1 class="portfolio-title">3d Illustration</h1>
+                <h1 class="portfolio-title"><span class="portfolio-title-text">All Categories</span></h1>
 
                 <p class="intro-text">
                     Here I will show you some of the projects that have
@@ -124,11 +155,11 @@
 
         <!-- Portfolio cards -->
         <div class="portfolio" id="portfolio"></div>
-        <script src="proyectos.js?v=2" defer></script>
+        <script src="proyectos.js?v=3" defer></script>
 
         <!-- More button -->
         <div class="more-container">
-            <button class="btn-more">More</button>
+            <button class="btn-more" type="button" aria-controls="portfolio">More</button>
         </div>
 
         <!-- Tell Me More section -->
@@ -136,7 +167,7 @@
             <div class="tell-more-info">
                 
                     <div class="talk-label">
-                    <h6>Let's Talk</h6>
+                    <p class="talk-label-text">Let's Talk</p>
                 </div>
                 <div>
                 <h2 class="tell-more-title">Let's create<br>together</h2>
@@ -159,8 +190,8 @@
             <a class="social-name" href="https://www.linkedin.com/in/nathaliedelg/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
         </div>
     </footer>
-    <script type="module" src="js/portfolio/mainPortfolio.js?v=20261203-2"></script>
-    <script type="module" src="js/form/modal.js?v=2"></script>
+    <script type="module" src="js/portfolio/mainPortfolio.js?v=20261204-4"></script>
+    <script type="module" src="js/form/modal.js?v=4"></script>
 </body>
 
 </html>

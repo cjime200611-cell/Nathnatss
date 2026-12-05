@@ -40,8 +40,8 @@
 // BOTON DESABILITADO
 .contact-modal .boton:disabled{
     background-color: #D1D1D1;
-    color: #777777;
-    border-color: #777777;
+    color: tokens.$color-disabled-text;
+    border-color: tokens.$color-disabled-text;
     box-shadow: none;
     cursor: not-allowed;
     transform: none;

@@ -1,24 +1,7 @@
 @use "../base" as tokens;
 @use "mixins" as r;
 
-/* Escala global de rem según los mismos breakpoints del diseño. */
-@include r.tablet-and-below {
-    :root {
-        font-size: 1rem;
-    }
-}
-
-@include r.small-mobile {
-    :root {
-        font-size: 1rem;
-    }
-}
-
 @include r.narrow-mobile {
-    :root {
-        font-size: 0.9375rem;
-    }
-
     .site-footer {
         min-height: 44px;
         padding-inline: 4%;
@@ -76,18 +59,6 @@
 }
 
 @include r.from-desktop {
-    :root {
-        font-size: 1.0625rem;
-    }
-}
-
-@include r.from-hd {
-    :root {
-        font-size: 1.125rem;
-    }
-}
-
-@include r.from-desktop {
     .site-footer {
         min-height: 64px;
     }
@@ -106,12 +77,6 @@
     .site-footer p,
     .social-name {
         font-size: 1.0625rem;
-    }
-}
-
-@include r.from-2k {
-    :root {
-        font-size: 1.25rem;
     }
 }
 

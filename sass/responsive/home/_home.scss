@@ -330,10 +330,6 @@
         font-size: 0.875rem;
     }
 
-    .service-media img {
-        aspect-ratio: 1.9;
-    }
-
     .service-notes {
         width: 100%;
         grid-template-columns: 1fr;
@@ -812,10 +808,6 @@
 
 /* Servicios */
 @include r.from-2k {
-    .service-media {
-        --media-open-height: 700px;
-    }
-
     .services {
         max-width: 2400px;
         margin-inline: auto;

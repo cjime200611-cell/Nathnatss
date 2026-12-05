@@ -1,4 +1,4 @@
-<dialog class="contact-modal" id="contact-modal" aria-labelledby="titulo-contacto">
+<dialog class="contact-modal" id="contact-modal" aria-labelledby="titulo-contacto" aria-describedby="descripcion-contacto">
 
         <!-- CIERRE DEL MODAL -->
         <button type="button" class="close-button" id="cerrar-modal" aria-label="Close form">
@@ -15,7 +15,7 @@
                     IN MIND?
                 </h1>
 
-                <p class="contact-description">I would love to hear about it. Whether it's a
+                <p class="contact-description" id="descripcion-contacto">I would love to hear about it. Whether it's a
                     new idea, a collaboration or just a question,
                     feel free to reach out.</p>
 
@@ -23,11 +23,11 @@
                     <h2>FIND ME HERE</h2>
                     <div class="social-links">
                         <a href="https://www.instagram.com/nathnatss/" target="_blank" rel="noopener noreferrer" class="social-link">
-                            <img src="public/assets/shared/iconInsta.png" alt="icon insta">
+                            <img src="public/assets/shared/iconInsta.png" alt="">
                             <span>@nathnatss</span>
                         </a>
                         <a href="https://www.linkedin.com/in/nathaliedelg/" target="_blank" rel="noopener noreferrer" class="social-link">
-                            <img src="public/assets/shared/iconLink.png" alt="icon linkedin">
+                            <img src="public/assets/shared/iconLink.png" alt="">
                             <span>Nathalie Delgado A.</span>
                         </a>
                     </div>
@@ -39,20 +39,20 @@
                 <form id="formulario" novalidate >
                     <div class="grupo-nombre">
                         <label for="nombre">Name or Company</label>
-                        <input type="text" id="nombre" name="nombre" placeholder="Your name or company" required aria-describedby="error-nombre">
-                        <span id="error-nombre" class="error"></span>
+                        <input type="text" id="nombre" name="nombre" autocomplete="name" placeholder="Your name or company" required aria-describedby="error-nombre">
+                        <span id="error-nombre" class="error" aria-live="polite"></span>
                     </div>
                     
                     <div class="grupo-email">
                         <label for="email">Email</label>
-                        <input type="email" id="email" name="email" placeholder="your@gmail.com" required aria-describedby="error-email">
-                        <span id="error-email" class="error"></span>
+                        <input type="email" id="email" name="email" autocomplete="email" placeholder="your@gmail.com" required aria-describedby="error-email">
+                        <span id="error-email" class="error" aria-live="polite"></span>
                     </div>
 
                     <div class="grupo-telefono">
                         <label for="telefono">Phone number</label>
-                        <input type="tel" id="telefono" name="telefono" placeholder="Your phone number" required aria-describedby="error-telefono">
-                        <span id="error-telefono" class="error"></span>
+                        <input type="tel" id="telefono" name="telefono" autocomplete="tel" placeholder="Your phone number" required aria-describedby="error-telefono">
+                        <span id="error-telefono" class="error" aria-live="polite"></span>
                     </div>
 
                     <div class="grupo-servicio">
@@ -65,15 +65,16 @@
                                 <option value="creative-idea">Other / Something Different</option>
                             </select>
                         </div>
-                        <span id="error-servicio" class="error"></span>
+                        <span id="error-servicio" class="error" aria-live="polite"></span>
                     </div>
 
                     <div class="grupo-mensaje">
                         <label for="mensaje">Tell me about your project</label>
                         <textarea id="mensaje" name="mensaje" rows="4" placeholder="Your message" required aria-describedby="error-mensaje"></textarea>
-                        <span id="error-mensaje" class="error"></span>
+                        <span id="error-mensaje" class="error" aria-live="polite"></span>
                     </div>
 
+                    <p id="form-status" class="form-status" role="alert" tabindex="-1" hidden></p>
                     <button type="submit" class="boton">
                         Send message ↗
                     </button>
@@ -88,5 +89,4 @@
                 </div>
             </section>
         </div>
-        <script src=""></script>
     </dialog>

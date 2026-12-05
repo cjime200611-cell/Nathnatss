@@ -32,9 +32,6 @@ async function cargarProyectos() {
                 item.type === portadaRef?.type
             );
             const rutaImagen = portada?.attributes?.uri?.url;
-            const imagen = rutaImagen
-                ? new URL(rutaImagen, BASE_URL).href
-                : "public/assets/portfolio/carroza2.png";
             const categoriaRef = relacionesProyecto.field_categoria?.data;
             const referenciasCategorias = Array.isArray(categoriaRef)
                 ? categoriaRef
@@ -87,11 +84,25 @@ async function cargarProyectos() {
                 </div>
             `;
 
-            card.querySelector("img").src = imagen;
-            card.querySelector("img").alt = portadaRef?.meta?.alt || titulo;
+            const image = card.querySelector("img");
+            function showMissingImage() {
+                console.warn("Project image unavailable:", proyecto.id);
+                const message = document.createElement("p");
+                message.className = "project-image-unavailable";
+                message.textContent = "Project image unavailable";
+                image.replaceWith(message);
+            }
+
+            if (rutaImagen) {
+                image.addEventListener("error", showMissingImage, { once: true });
+                image.alt = portadaRef?.meta?.alt || titulo;
+                image.src = new URL(rutaImagen, BASE_URL).href;
+            } else {
+                showMissingImage();
+            }
             card.querySelector("h2").textContent = nombreCategoria;
             card.querySelector("h3").textContent = titulo;
-            card.querySelector("p").textContent = descripcion;
+            card.querySelector(".project-details p").textContent = descripcion;
             card.querySelector("h4").textContent = anio;
 
             portfolio.appendChild(card);

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /form.html
+Disallow: /proyectos.php
+
+Sitemap: https://nathnatss.com/sitemap.xml

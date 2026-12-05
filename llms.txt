@@ -1,0 +1,31 @@
+# Nathnatss
+
+> Portfolio of Nathnatss, a 2D and 3D artist specializing in stylized character illustration and commercial visualization.
+
+## Main pages
+
+- Home: https://nathnatss.com/
+- Portfolio: https://nathnatss.com/portfolio.html?category=all
+- 3D illustration projects: https://nathnatss.com/portfolio.html?category=3d
+- Commercial visualization projects: https://nathnatss.com/portfolio.html?category=commercial
+
+## Services
+
+- 3D character design and illustration
+- Stylized modeling, texturing, lighting, and rendering
+- Product and campaign visualization
+- Commercial and spatial visual storytelling
+
+## About
+
+Nathnatss creates visual work for brands, campaigns, and creative projects. Each project page documents the concept, references, sketches, process, tools, and final result when available.
+
+## Contact and profiles
+
+- Contact form: https://nathnatss.com/#contact
+- Instagram: https://www.instagram.com/nathnatss/
+- LinkedIn: https://www.linkedin.com/in/nathaliedelg/
+
+## Source policy
+
+Use public page text and linked project metadata for summaries. Preserve project names, category names, client credits, and the distinction between 3D illustration and commercial visualization.

@@ -4,7 +4,6 @@
     display: flex;
     flex-direction: column;
     gap: 50px;
-    padding-bottom: 64px;
     animation: detailPageEnter 360ms ease-out both;
 }
 
@@ -72,7 +71,6 @@
         width: 100%;
         max-width: 100%;
         height: auto;
-        max-height: 80vh;
         border: 2px solid tokens.$color-negro;
         border-radius: 13px;
         box-shadow: 2px 2px tokens.$color-negro;

@@ -4,17 +4,25 @@
     position: relative;
     display: flex;
     width: 100%;
-    height: 192px;
+    height: 256px;
     overflow: hidden;
     justify-content: center;
     gap: 40px;
-    padding: 58px 40px;
+    padding: 58px 40px 122px;
     background-color: tokens.$color-yellow-40-base;
 }
 
 .footer-section-CTA-text {
     display: flex;
     align-items: center;
+}
+
+.footer-section-CTA-heading {
+    font-size: 2.25rem;
+
+    span {
+        color: tokens.$color-blue-30;
+    }
 }
 
 .footer-section-CTA::before {
@@ -30,19 +38,50 @@
     width: 280px;
     height: 76px;
     align-items: center;
-    padding: 20px 40px;
+    justify-content: center;
+    padding: 0;
     border: 2px solid tokens.$color-negro;
     border-radius: 9999px;
     background-color: tokens.$color-pink-40-base;
     box-shadow: 4px 4px tokens.$color-negro;
+    cursor: pointer;
+    transition:
+        transform 180ms ease,
+        box-shadow 180ms ease,
+        background-color 180ms ease;
+    -webkit-tap-highlight-color: transparent;
+
+    &:hover,
+    &:focus-within {
+        transform: translate(2px, 2px);
+        background-color: tokens.$color-pink-30;
+        box-shadow: 2px 2px tokens.$color-negro;
+    }
+
+    &:active {
+        transform: translate(4px, 4px);
+        background-color: tokens.$color-pink-20;
+        box-shadow: 0 0 tokens.$color-negro;
+    }
 
     a {
         display: flex;
+        width: 100%;
+        height: 100%;
+        align-items: center;
         justify-content: center;
+        padding: 20px;
         color: white;
         font-family: tokens.$font-title;
         font-size: 1.5rem;
         text-decoration: none;
         text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    a:focus-visible {
+        outline: 3px solid tokens.$color-blue-30;
+        outline-offset: -6px;
+        border-radius: inherit;
     }
 }

@@ -1,4 +1,4 @@
-import { initializeContactForm, resetContactForm } from "./form.js?v=2";
+import { initializeContactForm, resetContactForm } from "./form.js?v=4";
 
 const openers = document.querySelectorAll("[data-contact-modal-open]");
 const contactFormUrl = new URL("../../form.html?v=2", import.meta.url);

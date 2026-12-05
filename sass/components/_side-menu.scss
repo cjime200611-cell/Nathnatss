@@ -39,7 +39,8 @@
     width: 100%;
 }
 
-.side-menu-header h2{
+.side-menu-title {
+    margin: 0;
     color: tokens.$color-crema;
     font-family: tokens.$font-title;
     font-size: 1.875rem;
@@ -125,9 +126,9 @@
     padding: 4px 8px;
     border: 2px solid tokens.$color-negro;
     border-radius: 7px;
-    background-color: tokens.$color-pink-40-base;
+    background-color: tokens.$color-pink-30;
     box-shadow: 2.5px 2.5px 0 tokens.$color-negro;
-    color: #FFFFFF;
+    color: tokens.$color-crema;
     font-size: 0.6875rem;
     font-weight: 800;
     line-height: 1;

@@ -4,7 +4,7 @@ import { loadProjects } from "./projectData.js";
 import { createProjectView } from "./projectView.js";
 import { initializeProjectSlider } from "./projectSlider.js";
 import { initializeServiceCards } from "./serviceAccordion.js";
-import { initializeMobileNavigation } from "./mobileNavigation.js";
+import { initializeMobileNavigation } from "./mobileNavigation.js?v=2";
 import { initializeLogoCursor } from "./logoCursor.js";
 import { initializeFlowerBurst } from "../components/flowerBurst.js";
 

@@ -277,12 +277,11 @@
   color: #000000;
   font-family: "Inter", sans-serif;
   font-size: 0.875rem;
-  outline: none;
 }
 
 .contact-modal #formulario input::placeholder,
 .contact-modal #formulario select::placeholder {
-  color: #777777;
+  color: #595959;
   font-family: "Inter", sans-serif;
 }
 
@@ -305,10 +304,18 @@
 .contact-modal .error {
   display: block;
   margin-top: 6px;
-  color: #FF475D;
+  color: #80242F;
   font-family: "Inter", sans-serif;
   font-size: 0.75rem;
   font-weight: 600;
+}
+
+.contact-modal .form-status {
+  grid-column: 1/-1;
+  margin: 0;
+  color: #80242F;
+  font-size: 0.875rem;
+  font-weight: 700;
 }
 
 .contact-modal .select-container {
@@ -393,8 +400,8 @@
 
 .contact-modal .boton:disabled {
   background-color: #D1D1D1;
-  color: #777777;
-  border-color: #777777;
+  color: #595959;
+  border-color: #595959;
   box-shadow: none;
   cursor: not-allowed;
   transform: none;
@@ -528,7 +535,7 @@
     padding: 44px 20px 24px;
   }
   .contact-modal #titulo-contacto {
-    font-size: clamp(26px, 7.5vw, 34px);
+    font-size: clamp(1.625rem, 7.5vw, 2.125rem);
     line-height: 1.1;
   }
   .contact-modal .contact-form-container {
@@ -546,10 +553,10 @@
     padding: 24px 16px;
   }
   .contact-modal .mensaje-exito h2 {
-    font-size: 20px;
+    font-size: 1.25rem;
   }
   .contact-modal .mensaje-exito p {
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
 }
 

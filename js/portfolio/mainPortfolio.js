@@ -1,4 +1,4 @@
-import { initializeMobileNavigation } from "../home/mobileNavigation.js";
+import { initializeMobileNavigation } from "../home/mobileNavigation.js?v=2";
 import { initializeFlowerBurst } from "../components/flowerBurst.js";
 import { initializeLogoCursor } from "../home/logoCursor.js";
 
@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", function () {
     let projects = Array.from(document.querySelectorAll(".project-card"));
     const filterButtons = document.querySelectorAll(".filter-group .filter-btn");
     const moreButton = document.querySelector(".btn-more");
-    const portfolioTitle = document.querySelector(".portfolio-title");
+    const portfolioTitleText = document.querySelector(".portfolio-title-text");
     const introText = document.querySelector(".intro-text");
     const categorySection = document.querySelector(".category-section");
     const filterHeader = document.getElementById("filter-header");
@@ -25,10 +25,9 @@ document.addEventListener("DOMContentLoaded", function () {
     const projectsPerPage = 6;
     let visibleProjects = projectsPerPage;
     const queryCategory = new URLSearchParams(window.location.search).get("category");
-    const validCategories = ["3d", "personalized", "commercial", "all"];
-    const initialCategory = validCategories.includes(queryCategory)
-        ? queryCategory
-        : (sessionStorage.getItem("portfolio-category") || "all");
+    const validCategories = ["3d", "commercial", "all"];
+    const preferredCategory = queryCategory || sessionStorage.getItem("portfolio-category");
+    const initialCategory = validCategories.includes(preferredCategory) ? preferredCategory : "all";
     let currentFilter = initialCategory;
     let currentSort = "recent";
 
@@ -37,10 +36,6 @@ document.addEventListener("DOMContentLoaded", function () {
         "3d": {
             title: "3D Illustration",
             description: "An exploration of three-dimensional worlds, modeling, texturing, and rendering where art takes on volume and depth."
-        },
-        "personalized": {
-            title: "Personalized Illustrations",
-            description: "Unique stories and custom-made designs created exclusively to capture a special idea or personal project."
         },
         "commercial": {
             title: "Commercial Visualizations",
@@ -54,20 +49,46 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Update category colors and content
     function updateCategory(categoryKey) {
+        const category = categories[categoryKey];
+        const pageUrl =
+            `https://nathnatss.com/portfolio.html?category=${categoryKey}`;
+        const pageTitle = `${category.title} — Nathnatss Portfolio`;
+
         // Update classes for color theming
         filterHeader.className = "button-group category-" + categoryKey;
         categorySection.className = "category-section category-" + categoryKey;
 
         // Update content
-        portfolioTitle.textContent = categories[categoryKey].title;
-        introText.textContent = categories[categoryKey].description;
+        portfolioTitleText.textContent = category.title;
+        introText.textContent = category.description;
+        document.title = pageTitle;
+        document.getElementById("canonical-url").href = pageUrl;
+        document.getElementById("meta-description").content = category.description;
+        document.getElementById("og-title").content = pageTitle;
+        document.getElementById("og-description").content = category.description;
+        document.getElementById("og-url").content = pageUrl;
+        document.getElementById("twitter-title").content = pageTitle;
+        document.getElementById("twitter-description").content = category.description;
+
+        const structuredData = document.getElementById("portfolio-structured-data");
+        structuredData.textContent = JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            name: `${category.title} — Nathnatss Portfolio`,
+            description: category.description,
+            url: pageUrl,
+            inLanguage: "en",
+            isPartOf: { "@id": "https://nathnatss.com/#website" },
+            about: categoryKey === "all"
+                ? ["3D illustration", "commercial visualization"]
+                : [category.title]
+        });
 
         // Update active button
         filterButtons.forEach(btn => {
-            btn.classList.remove("active");
-            if (btn.dataset.category === categoryKey) {
-                btn.classList.add("active");
-            }
+            const isActive = btn.dataset.category === categoryKey;
+            btn.classList.toggle("active", isActive);
+            btn.setAttribute("aria-pressed", String(isActive));
         });
 
         filterHeader.classList.remove("category-entering");
@@ -152,6 +173,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const hasMoreProjects = filteredProjects.length > visibleProjects;
             moreButton.style.display = hasMoreProjects ? "inline-block" : "none";
             moreButton.disabled = !hasMoreProjects;
+            moreButton.parentElement.style.display = hasMoreProjects ? "" : "none";
         }
 
         if (newProjectsStart > 0) {
@@ -194,17 +216,21 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // Dropdown menu toggle
+    function setDropdownOpen(isOpen) {
+        orderMenu?.classList.toggle("show", isOpen);
+        orderBtn?.classList.toggle("active", isOpen);
+        orderBtn?.setAttribute("aria-expanded", String(isOpen));
+    }
+
     orderBtn?.addEventListener("click", function (e) {
         e.stopPropagation();
-        orderBtn.classList.toggle("active");
-        orderMenu?.classList.toggle("show");
+        setDropdownOpen(orderBtn.getAttribute("aria-expanded") !== "true");
     });
 
     // Close dropdown when clicking outside
     document.addEventListener("click", function (event) {
         if (!event.target.closest(".dropdown-wrapper")) {
-            orderMenu?.classList.remove("show");
-            orderBtn?.classList.remove("active");
+            setDropdownOpen(false);
         }
     });
 
@@ -216,10 +242,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
             // Update button text and keep the arrow
             const buttonText = this.textContent;
-            orderBtn.innerHTML = buttonText + '<span style="margin-left: auto;">▼</span>';
+            orderBtn.textContent = buttonText;
 
             // Update selected state
-            dropdownItems.forEach(i => i.classList.remove("selected"));
+            dropdownItems.forEach(i => {
+                const isSelected = i === this;
+                i.classList.toggle("selected", isSelected);
+                i.setAttribute("aria-checked", String(isSelected));
+            });
             this.classList.add("selected");
 
             // Update projects
@@ -227,9 +257,53 @@ document.addEventListener("DOMContentLoaded", function () {
             displayProjects();
 
             // Close dropdown
-            orderMenu?.classList.remove("show");
-            orderBtn?.classList.remove("active");
+            setDropdownOpen(false);
+            orderBtn.focus();
         });
+    });
+
+    orderMenu?.addEventListener("keydown", function (event) {
+        const items = Array.from(dropdownItems);
+        const currentIndex = items.indexOf(document.activeElement);
+        let nextIndex;
+
+        if (event.key === "ArrowDown") {
+            nextIndex = (currentIndex + 1) % items.length;
+        } else if (event.key === "ArrowUp") {
+            nextIndex = (currentIndex - 1 + items.length) % items.length;
+        } else if (event.key === "Home") {
+            nextIndex = 0;
+        } else if (event.key === "End") {
+            nextIndex = items.length - 1;
+        }
+
+        if (nextIndex !== undefined) {
+            event.preventDefault();
+            items[nextIndex].focus();
+            return;
+        }
+
+        if (event.key === "Escape") {
+            event.preventDefault();
+            setDropdownOpen(false);
+            orderBtn.focus();
+        }
+    });
+
+    orderBtn?.addEventListener("keydown", function (event) {
+        if (event.key !== "ArrowDown" && event.key !== "ArrowUp") {
+            if (event.key === "Escape") {
+                setDropdownOpen(false);
+            }
+            return;
+        }
+
+        event.preventDefault();
+        setDropdownOpen(true);
+        const item = event.key === "ArrowUp"
+            ? dropdownItems[dropdownItems.length - 1]
+            : dropdownItems[0];
+        item?.focus();
     });
 
     // Handle "More" button

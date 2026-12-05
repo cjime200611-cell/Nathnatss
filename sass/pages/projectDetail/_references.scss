@@ -15,8 +15,7 @@
     img {
         display: block;
         width: 20%;
-        height: 270px;
-        max-height: 80vh;
+        height: auto;
         border: 2px solid tokens.$color-negro;
         border-radius: 13px;
         box-shadow: 2px 2px tokens.$color-negro;

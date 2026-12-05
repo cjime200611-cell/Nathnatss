@@ -1,7 +1,7 @@
 @use "../../base" as tokens;
 
 .portfolio-section {
-    padding-bottom: 24px;
+    padding-bottom: 64px;
 }
 
 .tell-more {
@@ -61,7 +61,8 @@
     letter-spacing: 0.05em;
     text-transform: uppercase;
 
-    h6 {
+    .talk-label-text {
+        margin: 0;
         font-family: tokens.$font-body;
         font-size: 0.75rem;
         line-height: 16px;
