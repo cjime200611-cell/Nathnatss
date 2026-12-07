@@ -26,7 +26,7 @@
 
 @include r.from-hd {
     .portfolio-section {
-        padding-bottom: 68px;
+        padding-bottom: 0;
     }
 
     .intro,
@@ -61,7 +61,7 @@
 
 @include r.from-2k {
     .portfolio-section {
-        padding-bottom: 76px;
+        padding-bottom: 0;
     }
 
     .intro img {
@@ -130,7 +130,7 @@
 
 @include r.tablet-and-below {
     .portfolio-section {
-        padding-bottom: 48px;
+        padding-bottom: 0;
     }
 
     .category-section {
@@ -216,7 +216,7 @@
 
 @include r.small-mobile {
     .portfolio-section {
-        padding-bottom: 48px;
+        padding-bottom: 0;
     }
 
     .intro {

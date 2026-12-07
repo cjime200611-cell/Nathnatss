@@ -20,6 +20,8 @@
     box-sizing: border-box;
     box-shadow: 5px 5px 0 tokens.$color-negro;
     border-radius: 16px;
+    display: flex;
+    flex-direction: column;
     overflow: hidden;
     cursor: pointer;
     transition: transform 180ms ease, box-shadow 180ms ease;
@@ -100,6 +102,7 @@
     gap: 16px;
     width: 100%;
     min-height: 74px;
+    flex: 1 0 auto;
     box-sizing: border-box;
     padding: 8px 30px;
     background-color: #1F38B8;

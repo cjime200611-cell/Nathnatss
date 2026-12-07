@@ -1,16 +1,16 @@
 /* Footer fijo y estados accesibles para los enlaces sociales. */
 @use "../base" as tokens;
 
-/* Mantiene el footer visible durante el scroll. */
+/* Se mantiene visible al hacer scroll sin cubrir el contenido final.
+   No usar fixed: .page-content tiene transform y lo anclaría al final de la página. */
 .site-footer {
-    position: fixed;
+    position: sticky;
     z-index: 20;
-    right: 0;
     bottom: 0;
-    left: 0;
     display: flex;
     width: 100%;
     min-height: 64px;
+    margin-top: auto;
     flex-shrink: 0;
     align-items: center;
     justify-content: space-between;

@@ -126,7 +126,8 @@ function renderPrograms(project, included) {
     const logos = {
         blender: "blenderLogo.png",
         photoshop: "photoshopLogo.png",
-        maya: "mayaLogo.png"
+        maya: "mayaLogo.png",
+        "substance painter": "substancePainterLogo.svg"
     };
 
     container.replaceChildren(...names.map(name => {
