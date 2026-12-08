@@ -1,6 +1,12 @@
 # Nathnatss
 
-> Portfolio of Nathnatss, a 2D and 3D artist specializing in stylized character illustration and commercial visualization.
+> Portfolio of Nathalie (Nathnatss), an illustrator and designer in 3D and 2D, with a strong emphasis on creative, narrative and visual concepts.
+
+## About
+
+Hello! My name is Nathalie. I am an illustrator and designer, both in 3D and 2D. During my professional career, I have had the opportunity to develop in multidisciplinary environments, obtaining the ability to combine both disciplines and generating creative solutions for different projects. I have a strong emphasis on developing creative, narrative and visual concepts for different projects.
+
+Also known as: Nathnatss. Website: https://nathnatss.com/ (English).
 
 ## Main pages
 
@@ -9,16 +15,22 @@
 - 3D illustration projects: https://nathnatss.com/portfolio.html?category=3d
 - Commercial visualization projects: https://nathnatss.com/portfolio.html?category=commercial
 
+## Projects
+
+- Series of forest illustrations (3D illustration, 2026): https://nathnatss.com/detalleProyecto.html?id=ad6c7a96-09fd-4bcb-80a7-8d9c443a808b
+- Art Connects the World – Serbia (3D illustration, 2026): https://nathnatss.com/detalleProyecto.html?id=77a2be38-3704-4d74-b7a3-4fba4dd4dd83
+- Berifén (commercial visualization, 2025): https://nathnatss.com/detalleProyecto.html?id=e0ed85dc-fbf7-4b59-bfbb-c06011b4600b
+- ONG – I am a Girl (3D illustration, 2025): https://nathnatss.com/detalleProyecto.html?id=1f492753-4835-4cce-bc67-dc848c68c739
+- Metal Roof Innovations (commercial visualization, 2025): https://nathnatss.com/detalleProyecto.html?id=7fe19a7e-12ba-4e03-8168-60c9f64c9a97
+- Festival de la Luz (commercial visualization, 2025): https://nathnatss.com/detalleProyecto.html?id=48522e3c-9286-4d5c-887a-1e868b4ef605
+
 ## Services
 
-- 3D character design and illustration
+- 3D and 2D illustration
+- Character design
 - Stylized modeling, texturing, lighting, and rendering
 - Product and campaign visualization
-- Commercial and spatial visual storytelling
-
-## About
-
-Nathnatss creates visual work for brands, campaigns, and creative projects. Each project page documents the concept, references, sketches, process, tools, and final result when available.
+- Creative, narrative and visual concept development
 
 ## Contact and profiles
 

@@ -118,24 +118,29 @@ function renderProcess(project, included, sectionClass, descriptionField, descri
     document.querySelector(sectionClass).hidden = !hasDescription && !hasImages;
 }
 
+function programLogo(resource) {
+    const html = resource.attributes?.description?.processed || resource.attributes?.description?.value || "";
+    const src = new DOMParser().parseFromString(html, "text/html").querySelector("img")?.getAttribute("src");
+    if (!src) return null;
+
+    try {
+        const url = new URL(src, cmsOrigin);
+        return url.origin === cmsOrigin && url.protocol === "https:" ? url.href : null;
+    } catch {
+        return null;
+    }
+}
+
 function renderPrograms(project, included) {
-    const names = relationItems(project, "field_programas_usados", included)
-        .map(({ resource }) => resource.attributes?.name)
-        .filter(Boolean);
+    const programs = relationItems(project, "field_programas_usados", included)
+        .map(({ resource }) => ({ name: resource.attributes?.name, logo: programLogo(resource) }))
+        .filter(program => program.name);
     const container = document.getElementById("proyecto-programas");
-    const logos = {
-        blender: "blenderLogo.png",
-        photoshop: "photoshopLogo.png",
-        maya: "mayaLogo.png",
-        "substance painter": "substancePainterLogo.svg"
-    };
 
-    container.replaceChildren(...names.map(name => {
-        const file = logos[name.toLowerCase()];
-
-        if (file) {
+    container.replaceChildren(...programs.map(({ name, logo }) => {
+        if (logo) {
             const image = document.createElement("img");
-            image.src = `public/assets/projectDetail/${file}`;
+            image.src = logo;
             image.alt = name;
             return image;
         }
@@ -145,10 +150,9 @@ function renderPrograms(project, included) {
         label.textContent = name;
         return label;
     }));
-    container.hidden = names.length === 0;
-    document.querySelector(".principal-info-description-title").hidden = names.length === 0;
+    container.hidden = programs.length === 0;
+    document.querySelector(".principal-info-description-title").hidden = programs.length === 0;
 }
-
 function renderProject(project, included) {
     const attributes = project.attributes || {};
     projectRoot.dataset.nid = attributes.drupal_internal__nid || "";
@@ -159,7 +163,7 @@ function renderProject(project, included) {
         "A selected creative project by Nathnatss."
     ).replace(/\s+/g, " ").trim();
     setText("proyecto-titulo", title);
-    document.title = `${title} — Nathnatss`;
+    document.title = `${title} â€” Nathnatss`;
     setText("proyecto-descripcion-extensa", attributes.field_descripcion_extensa);
     setText("proyecto-cliente", attributes.field_cliente);
     setText("proyecto-anio", attributes.field_anio);
@@ -187,7 +191,7 @@ function renderProject(project, included) {
         cover?.src || "https://nathnatss.com/public/assets/home/homeHero.webp";
     const imageUrl =
         "https://nathnatss.com/public/assets/shared/logo.png";
-    const pageTitle = `${title} — Nathnatss`;
+    const pageTitle = `${title} â€” Nathnatss`;
 
     document.getElementById("canonical-url")?.setAttribute("href", projectUrl);
     const summary = metadataDescription(description);

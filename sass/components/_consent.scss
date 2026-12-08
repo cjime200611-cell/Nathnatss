@@ -1,0 +1,46 @@
+@use "../base" as tokens;
+
+/* Banner de consentimiento de analítica; queda sobre el footer sticky. */
+.consent-banner {
+    position: fixed;
+    z-index: 40;
+    right: tokens.$space-16;
+    bottom: 88px;
+    left: tokens.$space-16;
+    display: flex;
+    max-width: 420px;
+    flex-direction: column;
+    gap: 12px;
+    padding: tokens.$space-16;
+    border: 2px solid tokens.$color-negro;
+    border-radius: 12px;
+    background-color: tokens.$color-crema;
+    box-shadow: 4px 4px 0 tokens.$color-negro;
+    font-family: tokens.$font-body;
+    font-size: 0.9375rem;
+
+    p {
+        margin: 0;
+    }
+}
+
+.consent-banner-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: tokens.$space-8;
+
+    button {
+        padding: tokens.$space-8 tokens.$space-16;
+        border: 2px solid tokens.$color-negro;
+        border-radius: 8px;
+        background: transparent;
+        color: tokens.$color-negro;
+        cursor: pointer;
+        font: inherit;
+        font-weight: 700;
+    }
+
+    button[data-consent="granted"] {
+        background-color: tokens.$color-yellow-40-base;
+    }
+}

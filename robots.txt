@@ -1,6 +1,31 @@
+# Search and AI crawlers are welcome on the public portfolio.
+# proyectos.php is intentionally NOT blocked: crawlers that render JavaScript need it to see the projects.
 User-agent: *
 Allow: /
 Disallow: /form.html
-Disallow: /proyectos.php
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
 
 Sitemap: https://nathnatss.com/sitemap.xml

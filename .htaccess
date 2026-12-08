@@ -1,0 +1,75 @@
+# Apache (cPanel/shared hosting). Requires AllowOverride for these modules; each block is guarded.
+
+Options -Indexes
+DirectorySlash On
+ServerSignature Off
+
+# Force HTTPS on the canonical non-www host
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTPS} !=on [OR]
+    RewriteCond %{HTTP_HOST} ^www\.nathnatss\.com$ [NC]
+    RewriteRule ^ https://nathnatss.com%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# Block source, build and config files from public access
+<IfModule mod_rewrite.c>
+    RewriteRule ^(sass|scripts|node_modules|\.git|\.github|\.vscode)(/|$) - [F,L]
+</IfModule>
+<FilesMatch "(^\.|^(package(-lock)?\.json|readme\.md|\.gitignore)$|\.(scss|map|log|bak|sql|ini|md)$)">
+    Require all denied
+</FilesMatch>
+# Keep crawler files public
+<FilesMatch "^(llms\.txt|robots\.txt|sitemap\.xml)$">
+    Require all granted
+</FilesMatch>
+
+# Project data endpoint: keep it out of search results
+<Files "proyectos.php">
+    <IfModule mod_headers.c>
+        Header set X-Robots-Tag "noindex"
+    </IfModule>
+</Files>
+<Files "form.html">
+    <IfModule mod_headers.c>
+        Header set X-Robots-Tag "noindex, follow"
+    </IfModule>
+</Files>
+
+# Block abusive/scraper user agents (search and AI assistants are NOT blocked)
+<IfModule mod_rewrite.c>
+    RewriteCond %{HTTP_USER_AGENT} (sqlmap|nikto|masscan|acunetix|havij|libwww-perl) [NC]
+    RewriteRule ^ - [F,L]
+</IfModule>
+
+# Security headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+</IfModule>
+
+# Plain-text files for crawlers
+<IfModule mod_mime.c>
+    AddType text/plain .txt
+    AddDefaultCharset UTF-8
+</IfModule>
+
+# Compression
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json image/svg+xml
+</IfModule>
+
+# Caching (CSS is cache-busted with ?v=, HTML always revalidated)
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/html "access plus 0 seconds"
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
