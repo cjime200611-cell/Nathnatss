@@ -137,7 +137,10 @@
     <!-- PORTADA | Sass: sass/pages/home/_hero.scss -->
         <section class="hero" id="home" aria-label="Introduction">
             <div class="hero-visual">
-                <img class="hero-image" src="public/assets/home/homeHero.webp" alt="3D character beside a blue house and a red flower">
+                <picture>
+                    <source media="(max-width: 449px)" srcset="public/assets/home/CEL_ASSET_CASITA.webp">
+                    <img class="hero-image" src="public/assets/home/homeHero.webp" alt="3D character beside a blue house and a red flower">
+                </picture>
                 <div class="hero-text">
                     <p class="section-label">2D &amp; 3D artist</p>
                     <h1>Ideas brought<br>to life.</h1>
@@ -257,7 +260,7 @@
             <a class="social-name" href="https://www.linkedin.com/in/nathaliedelg/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
         </div>
     </footer>
-    <script type="module" src="js/home/mainV2.js?v="+DATE.NOW()></script>
+    <script type="module" src="js/home/mainV2.js?v=5"></script>
     <script type="module" src="js/form/modal.js?v=4"></script>
 
     
