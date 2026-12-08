@@ -346,6 +346,22 @@ template {
 /* Neutros */
 /* Escala de espaciados en píxeles */
 /* Tipografías para títulos y cuerpo */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../assets/fonts/inter-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Paytone One";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/paytone-one-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 :root {
   font-family: "Inter", sans-serif;
   font-size: clamp(1rem, 0.9375rem + 0.26vw, 1.25rem);
@@ -3321,7 +3337,7 @@ a {
   overflow: hidden;
   justify-content: center;
   gap: 40px;
-  padding: 58px 40px 122px;
+  padding: 58px 40px;
   background-color: #FFD85A;
 }
 
@@ -4643,7 +4659,7 @@ a {
     gap: 20px;
   }
   .principal-info .principal-info-description .principal-info-description-text h1 {
-    font-size: 2.75rem;
+    font-size: 2.2rem;
   }
   .principal-info .principal-info-description .principal-info-description-text p {
     font-size: 1rem;
@@ -4652,12 +4668,14 @@ a {
     font-size: 1.25rem;
   }
   .principal-info .principal-info-description-title .icon-form {
-    width: 35px;
-    height: 35px;
+    width: 55px;
+    height: auto;
+    box-shadow: 2px 2px #000000;
   }
   .principal-info .principal-info-description-title .icon-form img {
-    width: 20px;
-    height: 20px;
+    padding: 5px;
+    width: 30px;
+    height: auto;
   }
   .principal-info .principal-info-description-programs {
     display: flex;
@@ -4736,7 +4754,7 @@ a {
     align-items: center;
     gap: 16px;
     height: auto;
-    padding: 40px 12px 104px;
+    padding: 40px 12px;
   }
   .footer-section-CTA .footer-section-CTA-heading {
     font-size: 1.125rem;

@@ -42,7 +42,7 @@
 
             .principal-info-description-text {
                 h1 {
-                    font-size: 2.75rem;
+                    font-size: 2.2rem;
                 }
 
                 p {
@@ -57,12 +57,14 @@
             }
 
             .icon-form {
-                width: 35px;
-                height: 35px;
+                width: 55px;
+                height: auto;
+                box-shadow: 2px 2px #000000;
 
                 img {
-                    width: 20px;
-                    height: 20px;
+                    padding: 5px;
+                    width: 30px;
+                    height: auto;
                 }
             }
         }
@@ -167,7 +169,7 @@
         align-items: center;
         gap: 16px;
         height: auto;
-        padding: 40px 12px 104px;
+        padding: 40px 12px;
 
         .footer-section-CTA-heading {
             font-size: 1.125rem;
