@@ -10,19 +10,19 @@ Also known as: Nathnatss. Website: https://nathnatss.com/ (English).
 
 ## Main pages
 
-- Home: https://nathnatss.com/
-- Portfolio: https://nathnatss.com/portfolio.html?category=all
-- 3D illustration projects: https://nathnatss.com/portfolio.html?category=3d
-- Commercial visualization projects: https://nathnatss.com/portfolio.html?category=commercial
+- [Home](https://nathnatss.com/)
+- [Portfolio](https://nathnatss.com/portfolio.html?category=all)
+- [3D illustration projects](https://nathnatss.com/portfolio.html?category=3d)
+- [Commercial visualization projects](https://nathnatss.com/portfolio.html?category=commercial)
 
 ## Projects
 
-- Series of forest illustrations (3D illustration, 2026): https://nathnatss.com/detalleProyecto.html?id=ad6c7a96-09fd-4bcb-80a7-8d9c443a808b
-- Art Connects the World – Serbia (3D illustration, 2026): https://nathnatss.com/detalleProyecto.html?id=77a2be38-3704-4d74-b7a3-4fba4dd4dd83
-- Berifén (commercial visualization, 2025): https://nathnatss.com/detalleProyecto.html?id=e0ed85dc-fbf7-4b59-bfbb-c06011b4600b
-- ONG – I am a Girl (3D illustration, 2025): https://nathnatss.com/detalleProyecto.html?id=1f492753-4835-4cce-bc67-dc848c68c739
-- Metal Roof Innovations (commercial visualization, 2025): https://nathnatss.com/detalleProyecto.html?id=7fe19a7e-12ba-4e03-8168-60c9f64c9a97
-- Festival de la Luz (commercial visualization, 2025): https://nathnatss.com/detalleProyecto.html?id=48522e3c-9286-4d5c-887a-1e868b4ef605
+- [Series of forest illustrations](https://nathnatss.com/detalleProyecto.html?id=ad6c7a96-09fd-4bcb-80a7-8d9c443a808b) (3D illustration, 2026)
+- [Art Connects the World – Serbia](https://nathnatss.com/detalleProyecto.html?id=77a2be38-3704-4d74-b7a3-4fba4dd4dd83) (3D illustration, 2026)
+- [Berifén](https://nathnatss.com/detalleProyecto.html?id=e0ed85dc-fbf7-4b59-bfbb-c06011b4600b) (commercial visualization, 2025)
+- [ONG – I am a Girl](https://nathnatss.com/detalleProyecto.html?id=1f492753-4835-4cce-bc67-dc848c68c739) (3D illustration, 2025)
+- [Metal Roof Innovations](https://nathnatss.com/detalleProyecto.html?id=7fe19a7e-12ba-4e03-8168-60c9f64c9a97) (commercial visualization, 2025)
+- [Festival de la Luz](https://nathnatss.com/detalleProyecto.html?id=48522e3c-9286-4d5c-887a-1e868b4ef605) (commercial visualization, 2025)
 
 ## Services
 
@@ -34,9 +34,9 @@ Also known as: Nathnatss. Website: https://nathnatss.com/ (English).
 
 ## Contact and profiles
 
-- Contact form: https://nathnatss.com/#contact
-- Instagram: https://www.instagram.com/nathnatss/
-- LinkedIn: https://www.linkedin.com/in/nathaliedelg/
+- [Contact form](https://nathnatss.com/#contact)
+- [Instagram](https://www.instagram.com/nathnatss/)
+- [LinkedIn](https://www.linkedin.com/in/nathaliedelg/)
 
 ## Source policy
 

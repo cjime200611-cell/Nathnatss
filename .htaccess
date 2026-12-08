@@ -10,6 +10,9 @@ ServerSignature Off
     RewriteCond %{HTTPS} !=on [OR]
     RewriteCond %{HTTP_HOST} ^www\.nathnatss\.com$ [NC]
     RewriteRule ^ https://nathnatss.com%{REQUEST_URI} [L,R=301]
+
+    RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+    RewriteRule ^$ index-markdown.php [L]
 </IfModule>
 
 # Block source, build and config files from public access
@@ -23,6 +26,15 @@ ServerSignature Off
 <FilesMatch "^(llms\.txt|robots\.txt|sitemap\.xml)$">
     Require all granted
 </FilesMatch>
+
+# Advertise machine-readable homepage resources without changing its HTML rendering.
+<Files "index.html">
+    <IfModule mod_headers.c>
+        Header merge Vary Accept
+        Header add Link "<https://nathnatss.com/llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+        Header add Link "<https://nathnatss.com/index-markdown.php>; rel=\"alternate\"; type=\"text/markdown\""
+    </IfModule>
+</Files>
 
 # Project data endpoint: keep it out of search results
 <Files "proyectos.php">

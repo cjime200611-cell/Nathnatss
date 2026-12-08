@@ -1,5 +1,6 @@
 # Search and AI crawlers are welcome on the public portfolio.
 # proyectos.php is intentionally NOT blocked: crawlers that render JavaScript need it to see the projects.
+Content-Signal: search=yes, ai-train=no
 User-agent: *
 Allow: /
 Disallow: /form.html
