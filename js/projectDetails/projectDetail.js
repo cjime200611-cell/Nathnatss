@@ -163,7 +163,7 @@ function renderProject(project, included) {
         "A selected creative project by Nathnatss."
     ).replace(/\s+/g, " ").trim();
     setText("proyecto-titulo", title);
-    document.title = `${title} â€” Nathnatss`;
+    document.title = `${title} — Nathnatss`;
     setText("proyecto-descripcion-extensa", attributes.field_descripcion_extensa);
     setText("proyecto-cliente", attributes.field_cliente);
     setText("proyecto-anio", attributes.field_anio);
@@ -191,7 +191,7 @@ function renderProject(project, included) {
         cover?.src || "https://nathnatss.com/public/assets/home/homeHero.webp";
     const imageUrl =
         "https://nathnatss.com/public/assets/shared/logo.png";
-    const pageTitle = `${title} â€” Nathnatss`;
+    const pageTitle = `${title} — Nathnatss`;
 
     document.getElementById("canonical-url")?.setAttribute("href", projectUrl);
     const summary = metadataDescription(description);
